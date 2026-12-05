@@ -1,0 +1,3 @@
+# AmpliconFlow (local app) uses only the Python standard library.
+# There is nothing to install: "python -m pip install -r requirements.txt" succeeds and does nothing.
+# Needs Python 3.8 or newer and a current browser (Chrome, Edge, Firefox or Safari).

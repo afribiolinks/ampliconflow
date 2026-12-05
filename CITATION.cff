@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use ampliconflow in your research, please cite it along with the underlying tools."
+type: software
+title: "ampliconflow"
+identifiers:
+  - description: "This is the repository DOI, created automatically by Zenodo on first release."
+    type: doi
+    value: "10.5281/zenodo.XXXXXXX"
+repository-code: "https://github.com/afribiolinks/ampliconflow"
+url: "https://afribiolinks.com"
+abstract: >-
+  ampliconflow is a reproducible Nextflow (DSL2) pipeline for marker-gene (16S rRNA
+  and ITS) amplicon metagenomics. It processes Illumina paired-end and long-read
+  (PacBio HiFi / Oxford Nanopore) amplicons into exact sequence variants (ASVs),
+  assigns taxonomy against SILVA / GTDB / Greengenes2 (16S) or UNITE (ITS),
+  detects and removes laboratory contamination with decontam, computes
+  alpha/beta diversity including phylogenetic metrics, performs bias-corrected
+  differential abundance analysis with ANCOM-BC2, and emits a consolidated HTML report.
+  A companion app runs in a web browser or offline without installation: it classifies
+  16S and ITS amplicon reads (Kaiju-style, NCBI RefSeq), profiles shotgun metagenomes from
+  their 16S rRNA reads and detects antibiotic resistance genes (NCBI AMRFinderPlus), with
+  diversity, PERMANOVA, differential abundance and a methods paragraph for publication.
+authors:
+  - name: "Afribiolink Academy"
+    email: "contact@afribiolinks.com"
+    website: "https://afribiolinks.com"
+    affiliation: "Afribiolink Scientific"
+contact:
+  - name: "Afribiolink Scientific"
+    email: "contact@afribiolinks.com"
+    website: "https://afribiolinks.com"
+keywords:
+  - metagenomics
+  - amplicon
+  - 16S
+  - ITS
+  - ASV
+  - DADA2
+  - nextflow
+  - bioinformatics
+  - shotgun metagenomics
+  - antimicrobial resistance
+  - resistome
+license: MIT
+version: 0.9.0
+date-released: "2026-12-02"

@@ -1,0 +1,57 @@
+# ampliconflow web — server settings. Copy to /srv/ampliconflow/ampweb.toml and edit.
+# Start the app with AMPWEB_CONFIG=/srv/ampliconflow/ampweb.toml.
+
+site_name = "ampliconflow"
+contact = "your-team@example.org"          # shown to users on errors and in the footer
+
+# Where uploads, results and the job database live (needs plenty of disk)
+data_dir = "/srv/ampliconflow/data"
+# The pipeline checkout (this repository)
+pipeline_dir = "/srv/ampliconflow/pipeline"
+nextflow = "/usr/local/bin/nextflow"
+profile = "docker"                          # docker | singularity | apptainer | conda
+
+# true = runs finish in seconds with placeholder results (for trying the interface)
+demo_mode = false
+
+# Capacity
+max_concurrent_jobs = 1                     # analyses running at the same time
+max_cpus = 8                                # per analysis task
+max_memory = "32.GB"
+
+# Data retention (days after the analysis finishes; users may choose less)
+retention_days_default = 3
+retention_days_max = 3
+draft_expiry_hours = 24                     # uploads never submitted
+failed_expiry_days = 1
+
+# Upload limits and safety
+max_file_gb = 5
+max_job_gb = 50
+min_free_disk_gb = 20
+jobs_per_ip_per_hour = 20
+
+# Closed pilot: users must enter this code once before starting an analysis.
+# Leave empty for an open service. Result links work without the code.
+access_code = ""
+
+# Behind the Caddy reverse proxy from deploy/Caddyfile
+trust_proxy = true
+
+# "Try with example data" button (bundled synthetic reads + mock database)
+enable_example = true
+
+# Reference databases offered to users. Download them first (see
+# assets/get_databases.sh in the pipeline); entries whose file is missing are hidden.
+[[references]]
+id = "silva138_2"
+label = "Bacteria & archaea — SILVA 138.2 (16S)"
+marker = "16S"
+fasta = "/srv/ampliconflow/db/silva_nr99_v138.2_toGenus_trainset.fa.gz"
+species = "/srv/ampliconflow/db/silva_v138.2_assignSpecies.fa.gz"
+
+[[references]]
+id = "unite"
+label = "Fungi — UNITE (ITS)"
+marker = "ITS"
+fasta = "/srv/ampliconflow/db/unite_dynamic_all_dada2.fa.gz"

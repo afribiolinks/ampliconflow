@@ -1,0 +1,9 @@
+name: cat_fastq_se
+description: Concatenate per-lane single-end FASTQ files (long-read branch).
+input:
+    - meta: sample metadata map
+    - r_list: list of FASTQ (gzip) files
+output:
+    - reads: tuple(meta, FASTQ.gz)
+    - versions: versions.yml
+ai: none

@@ -1,0 +1,169 @@
+{
+ "asvs": {
+  "dada2": 232,
+  "app": 307,
+  "shared": 224,
+  "dada2_reads_in_shared": 0.9996,
+  "app_reads_in_shared": 0.982,
+  "app_reads_total": 139791,
+  "dada2_reads_total": 124249
+ },
+ "app_only_nearest_dada2_mismatches": {
+  "1": 22,
+  "2": 4,
+  "3": 10,
+  "4": 19,
+  "5": 5,
+  "6": 1,
+  "7": 1,
+  "8": 1,
+  "9": 3,
+  "10": 17
+ },
+ "mock": {
+  "dada2": {
+   "variants_in_mock": 20,
+   "exact_to_mock_strains": 20,
+   "reads_in_exact": 1.0
+  },
+  "app": {
+   "variants_in_mock": 24,
+   "exact_to_mock_strains": 20,
+   "reads_in_exact": 0.998
+  }
+ },
+ "taxonomy_shared_asvs": {
+  "app_nb80_vs_dada2_boot80_phylum": {
+   "same": 216,
+   "both_unassigned": 7,
+   "app_only": 1
+  },
+  "app_nb80_vs_dada2_boot80_family": {
+   "same": 168,
+   "both_unassigned": 38,
+   "app_only": 17,
+   "dada2_only": 1
+  },
+  "app_nb80_vs_dada2_boot80_genus": {
+   "both_unassigned": 163,
+   "same": 52,
+   "dada2_only": 5,
+   "app_only": 4
+  },
+  "app_kaiju_vs_dada2_boot80_phylum": {
+   "same": 212,
+   "app_only": 7,
+   "different": 4,
+   "both_unassigned": 1
+  },
+  "app_kaiju_vs_dada2_boot80_family": {
+   "same": 153,
+   "both_unassigned": 28,
+   "app_only": 27,
+   "different": 10,
+   "dada2_only": 6
+  },
+  "app_kaiju_vs_dada2_boot80_genus": {
+   "app_only": 52,
+   "both_unassigned": 115,
+   "same": 45,
+   "dada2_only": 11,
+   "different": 1
+  },
+  "app_nb80_vs_dada2_boot50_genus": {
+   "dada2_only": 44,
+   "both_unassigned": 124,
+   "same": 56
+  }
+ },
+ "genus_profile_dada2_vs_app_nb80": {
+  "median_bray_curtis": 0.0252,
+  "max": 0.0417,
+  "mock": 0.021
+ },
+ "kraken2_genus_real_vs_app": {
+  "median_bray_curtis": 0.207,
+  "max": 0.2956
+ },
+ "bracken_genus_real_vs_app": {
+  "n": 20,
+  "median_bray_curtis": 0.2157,
+  "max": 0.494
+ },
+ "real_bracken_vs_dada2_genus_named_reads": {
+  "median_bray_curtis": 0.4307
+ },
+ "bracken_files": [
+  "F3D0.class.bracken",
+  "F3D0.family.bracken",
+  "F3D0.genus.bracken",
+  "F3D0.order.bracken"
+ ],
+ "beta_app_vs_standard_pearson": {
+  "bray_curtis": 0.987,
+  "unweighted_unifrac": 0.873,
+  "weighted_unifrac": 0.983
+ },
+ "tree_nj_vs_fasttree_same_asvs_pearson": {
+  "unweighted_unifrac": 0.985,
+  "weighted_unifrac": 0.995
+ },
+ "alpha_app_vs_standard_spearman": {
+  "observed": 0.809,
+  "shannon": 0.965,
+  "faith_pd": 0.751
+ },
+ "permanova_app": [
+  {
+   "test": "PERMANOVA",
+   "distance": "Bray\u00e2\u20ac\u201cCurtis",
+   "groups": "Early | Late",
+   "pseudo_F": "12.9497",
+   "R2": "0.4324",
+   "p": "0.0010",
+   "assignments_tested": "999",
+   "exact": "false"
+  },
+  {
+   "test": "PERMANOVA",
+   "distance": "unweighted UniFrac",
+   "groups": "Early | Late",
+   "pseudo_F": "11.0801",
+   "R2": "0.3946",
+   "p": "0.0010",
+   "assignments_tested": "999",
+   "exact": "false"
+  },
+  {
+   "test": "PERMANOVA",
+   "distance": "weighted UniFrac",
+   "groups": "Early | Late",
+   "pseudo_F": "10.4405",
+   "R2": "0.3805",
+   "p": "0.0010",
+   "assignments_tested": "999",
+   "exact": "false"
+  }
+ ],
+ "permanova_standard": [
+  {
+   "": "bray",
+   "R2": "0.426163166253155",
+   "p": "2e-04"
+  },
+  {
+   "": "unifrac",
+   "R2": "0.406420490459759",
+   "p": "1e-04"
+  },
+  {
+   "": "wunifrac",
+   "R2": "0.373197742997246",
+   "p": "7e-04"
+  }
+ ],
+ "kraken_mock_bc": 0.0388,
+ "bracken_mock_bc": 0.0374,
+ "kraken_gut_median_bc": 0.207,
+ "bracken_gut_median_bc": 0.2163
+}

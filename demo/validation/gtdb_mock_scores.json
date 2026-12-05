@@ -1,0 +1,50 @@
+{
+ "mock-16": {
+  "NCBI RefSeq (expected genera in NCBI names)": {
+   "named": 0.893,
+   "precision": 0.857,
+   "recall": 0.837,
+   "bray_curtis": 0.365,
+   "unexpected": 0.117
+  },
+  "GTDB r232 (expected genera in GTDB names)": {
+   "named": 0.85,
+   "precision": 0.881,
+   "recall": 0.86,
+   "bray_curtis": 0.315,
+   "unexpected": 0.094
+  }
+ },
+ "mock-18": {
+  "NCBI RefSeq (expected genera in NCBI names)": {
+   "named": 0.87,
+   "precision": 0.929,
+   "recall": 0.867,
+   "bray_curtis": 0.227,
+   "unexpected": 0.001
+  },
+  "GTDB r232 (expected genera in GTDB names)": {
+   "named": 0.864,
+   "precision": 1.0,
+   "recall": 0.867,
+   "bray_curtis": 0.228,
+   "unexpected": 0.001
+  }
+ },
+ "mock-22": {
+  "NCBI RefSeq (expected genera in NCBI names)": {
+   "named": 0.927,
+   "precision": 1.0,
+   "recall": 0.941,
+   "bray_curtis": 0.149,
+   "unexpected": 0.001
+  },
+  "GTDB r232 (expected genera in GTDB names)": {
+   "named": 0.623,
+   "precision": 0.857,
+   "recall": 0.75,
+   "bray_curtis": 0.361,
+   "unexpected": 0.009
+  }
+ }
+}

@@ -1,0 +1,27 @@
+# systemd unit — copy to /etc/systemd/system/ampweb.service
+[Unit]
+Description=ampliconflow web
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=ampweb
+Group=ampweb
+WorkingDirectory=/srv/ampliconflow/pipeline/web
+Environment=AMPWEB_CONFIG=/srv/ampliconflow/ampweb.toml
+Environment=AMPWEB_HOST=127.0.0.1
+Environment=AMPWEB_PORT=8080
+Environment=NXF_HOME=/srv/ampliconflow/nextflow-home
+Environment=NXF_OPTS=-Xms256m -Xmx2g
+ExecStart=/srv/ampliconflow/venv/bin/python -m ampweb
+# Running analyses are resumed after a restart; give Nextflow time to stop cleanly.
+KillMode=mixed
+TimeoutStopSec=90
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

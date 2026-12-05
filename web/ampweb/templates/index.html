@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Find out which microbes are in your samples</h1>
+  <p class="lead">Upload the sequencing files of a 16S or ITS amplicon study and get an interactive
+    report: which bacteria or fungi are present, how diverse each sample is, likely contaminants,
+    and differences between groups. No software to install and no command line.</p>
+
+  {% if needs_code and not has_access %}
+  <form class="access" method="post" action="/access">
+    <label for="code">This service is in a closed pilot. Enter the access code you were given:</label>
+    <div class="row">
+      <input id="code" name="code" type="password" autocomplete="off" required>
+      <button class="btn primary" type="submit">Continue</button>
+    </div>
+    {% if request.query_params.get('code') == 'wrong' %}<p class="error">That code is not correct.</p>{% endif %}
+  </form>
+  {% elif not references %}
+  <p class="notice">The server has no reference database installed yet, so analyses cannot be started.
+    {% if contact %}Please contact {{ contact }}.{% endif %}</p>
+  {% else %}
+  <form method="post" action="/new">
+    <button class="btn primary big" type="submit">Start a new analysis</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="steps-overview">
+  <div class="card"><span class="num">1</span><h2>Describe your data</h2>
+    <p>Choose the sequencing platform (Illumina, PacBio or Nanopore), the gene region and the primers.</p></div>
+  <div class="card"><span class="num">2</span><h2>Upload your files</h2>
+    <p>Drag in your FASTQ files. Samples are recognised from the file names; mark which ones are blanks or mock communities.</p></div>
+  <div class="card"><span class="num">3</span><h2>Get your report</h2>
+    <p>You get a private link to follow progress and download the report, tables and figures.</p></div>
+</section>
+
+<section class="card privacy">
+  <h2>Your data</h2>
+  <ul>
+    <li>Each analysis has its own private link. Anyone with the link can see the results, so share it only with your team.</li>
+    <li>Uploaded files and results are <strong>deleted automatically</strong> after at most {{ retention_max }} day{{ 's' if retention_max != 1 }}.
+      You can delete them earlier yourself.</li>
+    <li>Do not upload data you are not allowed to share with this server's operator.</li>
+  </ul>
+</section>
+{% endblock %}

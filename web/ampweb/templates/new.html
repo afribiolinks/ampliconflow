@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}New analysis — {{ site_name }}{% endblock %}
+{% block content %}
+<h1>New analysis</h1>
+<p class="muted">Keep this page open while your files upload. If you leave without starting the analysis,
+  the uploaded files are deleted after {{ draft_hours }} hours.</p>
+
+<form id="wizard" data-job="{{ job_id }}" novalidate>
+  <section class="card">
+    <h2><span class="num">1</span> What did you sequence?</h2>
+
+    <fieldset>
+      <legend>Sequencing platform</legend>
+      <div class="choices">
+        {% for key, label in platforms.items() %}
+        <label class="choice">
+          <input type="radio" name="platform" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+          <span class="choice-title">{{ label }}</span>
+          <span class="choice-hint">{% if key == 'illumina' %}Two files per sample (R1 and R2){% elif key == 'pacbio' %}One file per sample, full-length amplicons{% else %}One file per sample, full-length amplicons{% endif %}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="reference">Which organisms? (reference database)</label>
+      <select id="reference">
+        {% for r in references %}<option value="{{ r.id }}" data-marker="{{ r.marker }}">{{ r.label }}</option>{% endfor %}
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Primers used for PCR</legend>
+      <label class="inline"><input type="radio" name="primer_mode" value="preset" checked> A common primer pair</label>
+      <div class="indent" id="preset-box">
+        <select id="primer_set" aria-label="Primer pair"></select>
+        <p class="hint" id="preset-hint"></p>
+      </div>
+      <label class="inline"><input type="radio" name="primer_mode" value="custom"> Other primers (type the sequences)</label>
+      <div class="indent" id="custom-box" hidden>
+        <div class="two">
+          <div class="field"><label for="primer_f">Forward primer (5'→3')</label><input id="primer_f" autocomplete="off" spellcheck="false" placeholder="e.g. CCTACGGGNGGCWGCAG"></div>
+          <div class="field"><label for="primer_r">Reverse primer (5'→3')</label><input id="primer_r" autocomplete="off" spellcheck="false" placeholder="e.g. GACTACHVGGGTATCTAATCC"></div>
+        </div>
+      </div>
+      <label class="inline"><input type="radio" name="primer_mode" value="none"> Primers were already removed by the sequencing provider</label>
+    </fieldset>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span> Upload your files</h2>
+    <div id="dropzone" class="dropzone">
+      <p><strong>Drag FASTQ files here</strong> or <label for="fileinput" class="linklike">choose files</label></p>
+      <p class="hint">.fastq.gz, .fq.gz, .fastq or .fq — up to {{ max_file_gb|round(1) }} GB per file. You can select many files at once.</p>
+      <input type="file" id="fileinput" multiple accept=".gz,.fastq,.fq" class="visually-hidden">
+    </div>
+    {% if enable_example %}
+    <p class="example-row">No data at hand? <button type="button" id="example" class="btn small">Use example data</button>
+      <span class="hint">Six small synthetic 16S samples, including two blanks and a mock community.</span></p>
+    {% endif %}
+    <ul id="uploads" class="uploads"></ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span> Check your samples</h2>
+    <p class="muted">Samples are recognised from the file names. Correct the names if needed, mark controls,
+      and optionally give each sample a group (for example <em>treated</em> / <em>control</em>).</p>
+    <div id="warnings"></div>
+    <div class="table-wrap">
+      <table id="sample-table" class="samples">
+        <thead><tr><th>Sample name</th><th>Files</th><th>Type</th><th>Group (optional)</th></tr></thead>
+        <tbody><tr class="empty"><td colspan="4">Upload files to see your samples here.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span> Options</h2>
+    <div class="field">
+      <label for="title">Name of this analysis (optional)</label>
+      <input id="title" maxlength="80" placeholder="e.g. Soil plots spring 2026">
+    </div>
+    <label class="check"><input type="checkbox" id="compare_groups" disabled>
+      <span>Compare groups — find organisms that differ between groups
+        <span class="hint" id="compare-hint">Needs at least two groups with two or more samples each.</span></span></label>
+    <label class="check"><input type="checkbox" id="remove_contaminants">
+      <span>Remove likely contaminants from the final tables
+        <span class="hint">They are always flagged; this also removes them. Needs negative controls.</span></span></label>
+    <label class="check"><input type="checkbox" id="exclude_controls" checked>
+      <span>Leave control samples out of the final tables
+        <span class="hint">Controls are still used for contamination screening.</span></span></label>
+    <div class="field">
+      <label for="retention">Keep my data and results for</label>
+      <select id="retention">
+        {% for d in range(1, retention_max + 1) %}<option value="{{ d }}" {% if d == retention_default %}selected{% endif %}>{{ d }} day{{ 's' if d != 1 }}</option>{% endfor %}
+      </select>
+    </div>
+    <details id="advanced">
+      <summary>Advanced options</summary>
+      <div class="adv" id="adv-illumina">
+        <p class="hint">Truncation cuts reads to a fixed length before denoising. Leave empty unless you know you need it —
+          read 1 and read 2 must still overlap afterwards. Typical for 2×300 V3–V4: 250 and 200.</p>
+        <div class="two">
+          <div class="field"><label for="trunc_len_f">Truncate read 1 at</label><input id="trunc_len_f" type="number" min="0" max="600" placeholder="no truncation"></div>
+          <div class="field"><label for="trunc_len_r">Truncate read 2 at</label><input id="trunc_len_r" type="number" min="0" max="600" placeholder="no truncation"></div>
+        </div>
+      </div>
+      <p class="hint" id="adv-longread" hidden>No advanced options for long reads yet.</p>
+    </details>
+  </section>
+
+  <div class="submit-bar">
+    <p id="submit-error" class="error" role="alert" hidden></p>
+    <button id="submit" class="btn primary big" type="submit">Start analysis</button>
+  </div>
+</form>
+
+<script type="application/json" id="config">{{ {"job": job_id, "presets": presets, "maxFileBytes": (max_file_gb * 1024 ** 3)|int}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/new.js?v={{ version }}"></script>{% endblock %}

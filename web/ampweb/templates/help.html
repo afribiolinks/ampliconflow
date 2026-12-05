@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}How it works — {{ site_name }}{% endblock %}
+{% block content %}
+<article class="card prose">
+  <h1>How it works</h1>
+
+  <h2>What you need</h2>
+  <ul>
+    <li><strong>FASTQ files</strong> straight from the sequencing provider (<code>.fastq.gz</code> or <code>.fastq</code>).
+      For Illumina, two files per sample (read 1 and read 2, usually named <code>…_R1…</code> and <code>…_R2…</code>).
+      For PacBio or Nanopore, one file per sample.</li>
+    <li>The <strong>primer pair</strong> used to amplify the region (ask your provider if unsure; it is usually in the sequencing report).</li>
+    <li>Up to {{ max_file_gb|round(1) }} GB per file and {{ max_job_gb|round(0)|int }} GB per analysis.</li>
+  </ul>
+
+  <h2>Controls</h2>
+  <p><strong>Negative controls</strong> (extraction blanks, no-template PCR controls) let the analysis recognise contaminating DNA.
+    <strong>Positive controls</strong> (mock communities) are checked but excluded from statistics. Mark them in the sample table.</p>
+
+  <h2>Groups</h2>
+  <p>If you give samples a group (for example <em>treated</em> and <em>control</em>), diversity plots are coloured by group and you can ask
+    which organisms differ between groups. That needs at least two samples in each of two groups; more replicates give more reliable answers.</p>
+
+  <h2>What the analysis does</h2>
+  <ol>
+    <li>Checks read quality and removes the primers.</li>
+    <li>Finds the exact DNA sequence variants (ASVs) in your samples and removes sequencing errors and chimeras.</li>
+    <li>Names each variant using a reference database (SILVA for bacteria, UNITE for fungi).</li>
+    <li>Flags likely contaminants using your negative controls.</li>
+    <li>Computes diversity within samples (alpha) and between samples (beta), and compares groups (ANCOM-BC2).</li>
+  </ol>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>A report with composition bar charts, diversity plots, contamination screening and group comparisons.</li>
+    <li>Tables you can open in Excel: counts per sample, taxonomy, relative abundance, per-genus totals.</li>
+    <li>A ZIP with everything, including files for QIIME 2 and R (BIOM, phyloseq), and the exact software versions for your methods section.</li>
+  </ul>
+
+  <h2>How long does it take?</h2>
+  <p>From minutes for a few samples to a few hours for large studies. You can close the page; the link keeps working until the data is deleted.</p>
+
+  <h2>Privacy</h2>
+  <p>Everything you upload is deleted automatically after at most {{ retention_max }} day{{ 's' if retention_max != 1 }}.
+    There are no accounts; whoever has an analysis link can view it.</p>
+
+  <h2>Citing</h2>
+  <p>Please cite the tools listed in the report (DADA2, cutadapt, vsearch, decontam, phyloseq, vegan, ANCOM-BC2, MAFFT, FastTree)
+    and the reference database. The software versions are in <code>collect_versions/pipeline_versions.yml</code> in the ZIP.</p>
+</article>
+{% endblock %}

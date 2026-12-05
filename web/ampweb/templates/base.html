@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">{{ site_name }}</a>
+    <nav><a href="/help">How it works</a></nav>
+  </header>
+  {% if demo_mode %}
+  <div class="demo-banner">Demo mode: analyses run instantly with placeholder results. Nothing here is real data.</div>
+  {% endif %}
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <p>Amplicon analysis with the open-source ampliconflow pipeline
+      (DADA2, cutadapt, vsearch, decontam, phyloseq, ANCOM-BC2).
+      {% if contact %}Questions: {{ contact }}.{% endif %}</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

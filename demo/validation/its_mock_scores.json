@@ -1,0 +1,166 @@
+{
+ "mock-24": {
+  "ncbi_kaiju": {
+   "precision_0.001": 0.6,
+   "recall_0.001": 0.375,
+   "precision_0.0001": 0.6,
+   "recall_0.0001": 0.375,
+   "named_to_genus": 0.118,
+   "bray_curtis": 0.952,
+   "unexpected_share": 0.3192,
+   "top": [
+    [
+     66.3,
+     "Coprinopsis"
+    ],
+    [
+     31.64,
+     "Linnemannia"
+    ],
+    [
+     0.94,
+     "Tricholoma"
+    ],
+    [
+     0.84,
+     "Spizellomyces"
+    ],
+    [
+     0.27,
+     "Cortinarius"
+    ]
+   ]
+  },
+  "unite_kaiju": {
+   "precision_0.001": 0.857,
+   "recall_0.001": 0.75,
+   "precision_0.0001": 0.667,
+   "recall_0.0001": 0.75,
+   "named_to_genus": 0.847,
+   "bray_curtis": 0.333,
+   "unexpected_share": 0.0422,
+   "top": [
+    [
+     72.04,
+     "Schizosaccharomyces"
+    ],
+    [
+     18.42,
+     "Amphinema"
+    ],
+    [
+     4.17,
+     "Linnemannia"
+    ],
+    [
+     3.92,
+     "Tylospora"
+    ],
+    [
+     1.15,
+     "Coprinopsis"
+    ],
+    [
+     0.12,
+     "Tricholoma"
+    ],
+    [
+     0.12,
+     "Spizellomyces"
+    ],
+    [
+     0.03,
+     "Cortinarius"
+    ],
+    [
+     0.02,
+     "Inocybe"
+    ]
+   ]
+  }
+ },
+ "mock-25": {
+  "ncbi_kaiju": {
+   "precision_0.001": 0.667,
+   "recall_0.001": 0.5,
+   "precision_0.0001": 0.667,
+   "recall_0.0001": 0.5,
+   "named_to_genus": 0.574,
+   "bray_curtis": 0.479,
+   "unexpected_share": 0.0029,
+   "top": [
+    [
+     57.26,
+     "Amanita"
+    ],
+    [
+     31.86,
+     "Spizellomyces"
+    ],
+    [
+     5.42,
+     "Coprinopsis"
+    ],
+    [
+     5.17,
+     "Tricholoma"
+    ],
+    [
+     0.16,
+     "Linnemannia"
+    ],
+    [
+     0.13,
+     "Saccharomyces"
+    ]
+   ]
+  },
+  "unite_kaiju": {
+   "precision_0.001": 1.0,
+   "recall_0.001": 0.875,
+   "precision_0.0001": 0.778,
+   "recall_0.0001": 0.875,
+   "named_to_genus": 0.925,
+   "bray_curtis": 0.177,
+   "unexpected_share": 0.0017,
+   "top": [
+    [
+     36.11,
+     "Amanita"
+    ],
+    [
+     35.35,
+     "Tylospora"
+    ],
+    [
+     19.3,
+     "Spizellomyces"
+    ],
+    [
+     3.01,
+     "Schizosaccharomyces"
+    ],
+    [
+     2.93,
+     "Tricholoma"
+    ],
+    [
+     2.75,
+     "Amphinema"
+    ],
+    [
+     0.39,
+     "Coprinopsis"
+    ],
+    [
+     0.1,
+     "Linnemannia"
+    ],
+    [
+     0.08,
+     "Saccharomyces"
+    ]
+   ]
+  }
+ }
+}

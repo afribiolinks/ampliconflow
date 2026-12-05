@@ -1,0 +1,22 @@
+# Caddy reverse proxy with automatic HTTPS (Let's Encrypt).
+# Replace the domain, copy to /etc/caddy/Caddyfile, then: sudo systemctl reload caddy
+amplicons.example.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080 {
+		# large FASTQ uploads: no response-header timeout while the body streams in
+		transport http {
+			response_header_timeout 2h
+		}
+	}
+	request_body {
+		max_size 6GB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	log {
+		output file /var/log/caddy/ampweb.log
+		format json
+	}
+}

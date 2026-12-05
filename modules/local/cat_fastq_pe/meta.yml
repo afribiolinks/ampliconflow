@@ -1,0 +1,15 @@
+name: cat_fastq_pe
+description: |
+  Concatenate per-lane Illumina paired-end FASTQ files for a sample into a
+  single R1/R2 pair. Lane files must follow the naming convention that sorted
+  R1 and sorted R2 correspond pairwise.
+input:
+    - meta: sample metadata map (id, platform, marker, primers, control_type)
+    - r1_list: list of R1 FASTQ (gzip) files
+    - r2_list: list of R2 FASTQ (gzip) files
+output:
+    - reads: tuple(meta, R1 FASTQ.gz, R2 FASTQ.gz)
+    - versions: versions.yml
+keywords: [cat, merge, lanes]
+notes: Input files are concatenated in sorted filename order for both mates.
+ai: none

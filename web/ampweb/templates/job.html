@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title or 'Analysis' }} — {{ site_name }}{% endblock %}
+{% block content %}
+<div id="job" data-job="{{ job.id }}" data-status="{{ job.status }}">
+  <h1>{{ job.title or 'Your analysis' }}</h1>
+
+  <section class="card linkbox">
+    <p><strong>Save this link</strong> — it is the only way back to your results, and anyone with it can see them.</p>
+    <div class="row">
+      <input id="joblink" readonly aria-label="Link to this analysis">
+      <button type="button" class="btn" id="copy">Copy link</button>
+    </div>
+  </section>
+
+  <section class="card" id="status-card">
+    <h2 id="status-title">
+      {%- if job.status == 'queued' %}Waiting to start
+      {%- elif job.status == 'running' %}Running
+      {%- elif job.status == 'succeeded' %}Finished
+      {%- elif job.status == 'failed' %}Stopped with an error
+      {%- elif job.status == 'cancelled' %}Cancelled
+      {%- endif %}</h2>
+    <p id="status-text" class="muted"></p>
+    <ol id="steps" class="steps"></ol>
+
+    {% if job.status == 'failed' %}
+    <div class="notice error-box">
+      <p>{{ job.error }}</p>
+      {% if job.detail %}
+      <details><summary>Technical details (for the administrator)</summary><pre>{{ job.detail }}</pre></details>
+      {% endif %}
+      {% if contact %}<p>Need help? Contact {{ contact }} and include the link above.</p>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if job.status in ('queued', 'running') %}
+    <p><button type="button" class="btn danger-outline" id="cancel">Cancel analysis</button></p>
+    {% endif %}
+  </section>
+
+  {% if job.status == 'succeeded' %}
+  <section class="card results">
+    <h2>Results</h2>
+    <div class="row wrap">
+      <a class="btn primary big" href="/jobs/{{ job.id }}/report" target="_blank" rel="noopener">Open the report</a>
+      <a class="btn big" href="/jobs/{{ job.id }}/download">Download everything (.zip)</a>
+    </div>
+    {% if files %}
+    <h3>Individual files</h3>
+    <ul class="filelist">
+      {% for f in files %}
+      <li><a href="/jobs/{{ job.id }}/file/{{ f.key }}">{{ f.label }}</a><span class="hint">{{ f.desc }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="hint">Tables are tab-separated text: open them in Excel, LibreOffice or R.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if job.settings %}
+  <section class="card">
+    <h2>Settings</h2>
+    <dl class="summary">
+      <dt>Platform</dt><dd>{{ job.settings.platform }}</dd>
+      <dt>Reference</dt><dd>{{ job.settings.reference }}</dd>
+      <dt>Primers</dt><dd>{{ job.settings.primers }}</dd>
+      <dt>Samples</dt><dd>{{ job.settings.samples }}{% if job.settings.controls %} ({{ job.settings.controls }} control{{ 's' if job.settings.controls != 1 }}){% endif %}</dd>
+      {% if job.settings.groups %}<dt>Groups</dt><dd>{{ job.settings.groups|join(', ') }}{% if job.settings.compare_groups %} — compared{% endif %}</dd>{% endif %}
+    </dl>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Deletion</h2>
+    <p id="expiry">Your files and results are kept for {{ job.retention }} day{{ 's' if job.retention != 1 }} after the analysis finishes, then deleted automatically.</p>
+    <p><button type="button" class="btn danger-outline" id="delete">Delete everything now</button></p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/job.js?v={{ version }}"></script>{% endblock %}
