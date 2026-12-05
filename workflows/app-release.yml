@@ -1,0 +1,88 @@
+# Builds the browser app and the offline kit from public NCBI data (demo/build_all.sh), then
+#  - attaches ampliconflow-local.zip and the pip wheel to the GitHub release, and
+#  - publishes the app on GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# Run it by publishing a release, or by hand (Actions > "Browser app and offline kit" > Run workflow).
+name: Browser app and offline kit
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: app-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Python packages for the index builder
+        run: python -m pip install numpy pydivsufsort
+      - name: Download NCBI data, build indexes, examples, page, offline kit and wheel
+        run: bash demo/build_all.sh "$RUNNER_TEMP/app"
+      - name: Attach the offline kit and the wheel to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "$RUNNER_TEMP/app/kit/ampliconflow-local.zip" "$RUNNER_TEMP/app/kit/ampliconflow-shotgun-local.zip" "$RUNNER_TEMP/app/kit/dist/"*.whl --clobber
+      - name: Keep the files as a workflow artifact too
+        uses: actions/upload-artifact@v4
+        with:
+          name: ampliconflow-local
+          path: |
+            ${{ runner.temp }}/app/kit/ampliconflow-local.zip
+            ${{ runner.temp }}/app/kit/ampliconflow-shotgun-local.zip
+            ${{ runner.temp }}/app/kit/dist/*.whl
+      - name: Prepare the GitHub Pages site (introduction page + user guide; the app under /app/)
+        run: |
+          mkdir -p pages/app
+          cp -r website/. pages/
+          rm -f pages/README.md
+          cp -r "$RUNNER_TEMP/app/kit/ampliconflow-local/app/." pages/app/
+          cp "$RUNNER_TEMP/app/kit/ampliconflow-shotgun-local/app/index.html" pages/app/ampliconflow-shotgun.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  # Optional: publish the wheel to PyPI so that "pip install ampliconflow-local" works everywhere.
+  # Needs a PyPI project with this repository set up as a trusted publisher; then remove "if: false".
+  pypi:
+    if: false
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ampliconflow-local
+          path: dl
+      - run: mkdir -p dist && cp dl/dist/*.whl dist/ 2>/dev/null || cp dl/*.whl dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
