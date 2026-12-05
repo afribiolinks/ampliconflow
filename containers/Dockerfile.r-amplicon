@@ -1,0 +1,11 @@
+# ampliconflow R image — DADA2, phyloseq, vegan, picante, phangorn, decontam,
+# ANCOMBC, ggplot2. One Bioconductor release (3.20 / R 4.4) so versions agree.
+# No ENTRYPOINT: Nextflow runs `bash .command.run` inside the container.
+FROM condaforge/miniforge3:24.7.0-0
+COPY conda/r-amplicon.yml /tmp/env.yml
+RUN mamba env update -n base -f /tmp/env.yml \
+ && mamba clean -afy \
+ && rm /tmp/env.yml
+ENV PATH=/opt/conda/bin:$PATH
+ENTRYPOINT []
+CMD ["bash"]

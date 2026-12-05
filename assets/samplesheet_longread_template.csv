@@ -1,0 +1,4 @@
+sample,platform,fastq_1,fastq_2,marker,primer_set,control_type
+LR_SAMPLE_01,pacbio,/path/to/LR_SAMPLE_01.hifi.fastq.gz,,16S,full_27F_1492R,
+LR_SAMPLE_02,ont,/path/to/LR_SAMPLE_02.fastq.gz,,16S,full_27F_1492R,
+LR_BLANK01,ont,/path/to/LR_BLANK01.fastq.gz,,16S,full_27F_1492R,negative

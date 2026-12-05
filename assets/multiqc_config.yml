@@ -1,0 +1,20 @@
+title: "ampliconflow QC"
+subtitle: "Raw read and primer-trimming quality control"
+intro_text: "Aggregated QC for the ampliconflow pipeline. FastQC reports raw-read quality, GC content,
+  length distribution and N content for every platform; fastp reports adapter/polyG trimming
+  and per-base quality; cutadapt reports primer detection and trimming; the read-tracking
+  tables report retention through the DADA2 pipeline."
+use_filename_as_sample_name: false
+fn_clean_exts:
+  - ".cutadapt.log"
+  - "_fastp"
+  - ".fastq.gz"
+  - ".merged"
+  - "_fastqc"
+  - "_R1"
+  - "_R2"
+max_table_rows: 30
+export_plots: false
+fn_ignore_files:
+  - "*.fasta"
+  - "*.newick"

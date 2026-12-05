@@ -1,0 +1,9 @@
+# ampliconflow python image — the pure-Python helpers (metadata, merge, filter,
+# finalize, report, version manifest). Standard library plus matplotlib.
+# No ENTRYPOINT: Nextflow runs `bash .command.run` inside the container.
+FROM python:3.11-slim-bookworm
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends procps \
+ && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir matplotlib==3.10.0
+CMD ["bash"]

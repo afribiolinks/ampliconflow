@@ -1,0 +1,5 @@
+sample,platform,fastq_1,fastq_2,marker,primer_set,control_type
+SAMPLE_01,illumina,/path/to/SAMPLE_01_L001_R1_001.fastq.gz,/path/to/SAMPLE_01_L001_R2_001.fastq.gz,16S,v3v4_341F_805R,
+SAMPLE_02,illumina,/path/to/SAMPLE_02_L001_R1_001.fastq.gz,/path/to/SAMPLE_02_L001_R2_001.fastq.gz,16S,v3v4_341F_805R,
+MOCK01,illumina,/path/to/MOCK01_L001_R1_001.fastq.gz,/path/to/MOCK01_L001_R2_001.fastq.gz,16S,v3v4_341F_805R,positive
+BLANK01,illumina,/path/to/BLANK01_L001_R1_001.fastq.gz,/path/to/BLANK01_L001_R2_001.fastq.gz,16S,v3v4_341F_805R,negative

@@ -1,0 +1,16 @@
+# Primer presets for --primer_set / the samplesheet primer_set column.
+# Columns are TAB separated. amplicon_min/amplicon_max include the primers; for
+# long reads they set the default length window when --lr_min_len/--lr_max_len
+# are 0 (window = (amplicon - primers) x 0.9 .. x 1.1).
+# Add your own primer sets here; they become available via --primer_set.
+primer_set	marker	forward	reverse	amplicon_min	amplicon_max	notes
+v4_515F_806R	16S	GTGCCAGCMGCCGCGGTAA	GGACTACHVGGGTWTCTAAT	240	290	16S V4, 2x250 recommended, no truncation needed
+v3v4_341F_805R	16S	CCTACGGGNGGCWGCAG	GACTACHVGGGTATCTAATCC	440	480	16S V3-V4, 2x300; try --trunc_len_f 250 --trunc_len_r 200
+v3v4_341F_806R	16S	CCTACGGGAGRGTTTGARYAT	GGACTACHVGGGTWTCTAAT	440	480	alternative V3-V4 pair
+v1v2_27F_338R	16S	AGAGTTTGATCMTGGCTCAG	CTGCTGCCTYCCGTAAGTAGGT	350	400	16S V1-V2
+full_27F_1492R	16S	AGAGTTTGATCMTGGCTCAG	GGTTACCTTGTTACGACTT	1400	1600	full-length 16S for PacBio HiFi / ONT
+full_27F_1492R_pacbio	16S	AGRGTTYGATYMTGGCTCAG	RGYTACCTTGTTACGACTT	1400	1600	full-length 16S, PacBio HiFi degenerate 27F/1492R (PacBio 16S protocol)
+its1F_ITS2	ITS	CTTGGTCATTTAGAGGAAGTAA	GCTGCGTTCTTCATCGATGC	200	500	ITS1/ITS2.74, fungi + eukaryotes
+its3_ITS4	ITS	GCATCGATGAAGAACGCAGC	TCCTCCGCTTATTGATATGC	300	900	ITS3/ITS4, fungi
+its86F_ITS4	ITS	GTGARTCATCGARTCTTTG	TCCTCCGCTTATTGATATGC	300	700	fITS7-like / ITS4, fungi
+no_primers	any			0	0	reads already primer/adapter-free

@@ -1,0 +1,11 @@
+# ampliconflow tools image — fastp, cutadapt, vsearch, seqkit, MAFFT,
+# FastTree, IQ-TREE, MultiQC, FastQC, Krona, Kraken 2, Bracken (+ python3 for the taxonomy parser).
+# No ENTRYPOINT: Nextflow runs `bash .command.run` inside the container.
+FROM condaforge/miniforge3:24.7.0-0
+COPY conda/tools.yml /tmp/env.yml
+RUN mamba env update -n base -f /tmp/env.yml \
+ && mamba clean -afy \
+ && rm /tmp/env.yml
+ENV PATH=/opt/conda/bin:$PATH
+ENTRYPOINT []
+CMD ["bash"]

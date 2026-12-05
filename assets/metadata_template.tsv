@@ -1,0 +1,6 @@
+sample	condition	batch	control_type
+SAMPLE_01	treatment	A	
+SAMPLE_02	control	A	
+SAMPLE_03	treatment	B	
+MOCK01	mock		A	positive
+BLANK01	blank		A	negative

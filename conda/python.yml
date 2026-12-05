@@ -1,0 +1,7 @@
+name: ampliconflow-python
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - matplotlib-base=3.10
+  - procps-ng

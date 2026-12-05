@@ -1,0 +1,4 @@
+sample,platform,fastq_1,fastq_2,marker,primer_f,primer_r,control_type
+LR_SAMPLE_A,pacbio,reads/longread_pacbio/LR_SAMPLE_A.fastq.gz,,16S,AGAGTTTGATCATGGCTCAG,GGTTACCTTGTTACGACTT,
+LR_SAMPLE_B,pacbio,reads/longread_pacbio/LR_SAMPLE_B.fastq.gz,,16S,AGAGTTTGATCATGGCTCAG,GGTTACCTTGTTACGACTT,
+LR_MOCK02,ont,reads/longread_ont/LR_MOCK02.fastq.gz,,16S,AGAGTTTGATCATGGCTCAG,GGTTACCTTGTTACGACTT,positive

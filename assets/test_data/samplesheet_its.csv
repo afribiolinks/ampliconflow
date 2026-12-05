@@ -1,0 +1,4 @@
+sample,platform,fastq_1,fastq_2,marker,primer_f,primer_r,control_type
+ITS_SAMPLE_A,illumina,reads/its/ITS_SAMPLE_A_R1.fastq.gz,reads/its/ITS_SAMPLE_A_R2.fastq.gz,ITS,CTTGGTCATTTAGAGGAAGTAA,GCTGCGTTCTTCATCGATGC,
+ITS_SAMPLE_B,illumina,reads/its/ITS_SAMPLE_B_R1.fastq.gz,reads/its/ITS_SAMPLE_B_R2.fastq.gz,ITS,CTTGGTCATTTAGAGGAAGTAA,GCTGCGTTCTTCATCGATGC,
+ITS_BLANK01,illumina,reads/its/ITS_BLANK01_R1.fastq.gz,reads/its/ITS_BLANK01_R2.fastq.gz,ITS,CTTGGTCATTTAGAGGAAGTAA,GCTGCGTTCTTCATCGATGC,negative

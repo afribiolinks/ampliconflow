@@ -1,0 +1,7 @@
+sample,platform,fastq_1,fastq_2,marker,primer_f,primer_r,control_type
+SAMPLE_A,illumina,reads/illumina/SAMPLE_A_R1.fastq.gz,reads/illumina/SAMPLE_A_R2.fastq.gz,16S,CCTACGGGAGGCAGCAG,GACTACAGGGTATCTAATCC,
+SAMPLE_B,illumina,reads/illumina/SAMPLE_B_R1.fastq.gz,reads/illumina/SAMPLE_B_R2.fastq.gz,16S,CCTACGGGAGGCAGCAG,GACTACAGGGTATCTAATCC,
+SAMPLE_C,illumina,reads/illumina/SAMPLE_C_R1.fastq.gz,reads/illumina/SAMPLE_C_R2.fastq.gz,16S,CCTACGGGAGGCAGCAG,GACTACAGGGTATCTAATCC,
+MOCK01,illumina,reads/illumina/MOCK01_R1.fastq.gz,reads/illumina/MOCK01_R2.fastq.gz,16S,CCTACGGGAGGCAGCAG,GACTACAGGGTATCTAATCC,positive
+BLANK01,illumina,reads/illumina/BLANK01_R1.fastq.gz,reads/illumina/BLANK01_R2.fastq.gz,16S,CCTACGGGAGGCAGCAG,GACTACAGGGTATCTAATCC,negative
+BLANK02,illumina,reads/illumina/BLANK02_R1.fastq.gz,reads/illumina/BLANK02_R2.fastq.gz,16S,CCTACGGGAGGCAGCAG,GACTACAGGGTATCTAATCC,negative

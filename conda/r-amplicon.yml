@@ -1,0 +1,18 @@
+name: ampliconflow-r
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4
+  - r-ggplot2
+  - r-gridextra
+  - r-vegan
+  - r-ape
+  - r-picante
+  - r-phangorn
+  - bioconductor-dada2=1.34.0
+  - bioconductor-phyloseq=1.50.0
+  - bioconductor-decontam=1.26.0
+  - bioconductor-biostrings
+  - bioconductor-ancombc=2.8.0
+  - procps-ng
