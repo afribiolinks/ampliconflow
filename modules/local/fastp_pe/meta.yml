@@ -1,0 +1,15 @@
+name: fastp_pe
+description: Per-sample Illumina paired-end QC — polyG trimming, (optional) adapter detection, N/low-quality filtering.
+input:
+    - meta: sample metadata map
+    - r1: R1 FASTQ.gz
+    - r2: R2 FASTQ.gz
+    - trim_adapters: boolean, enable adapter auto-detection
+    - polyg_trim: boolean, enable polyG trimming
+output:
+    - reads: tuple(meta, R1, R2 FASTQ.gz)
+    - json: fastp JSON report (for MultiQC)
+    - html: fastp HTML report
+    - versions: versions.yml
+notes: Primer trimming is deliberately left to cutadapt so that the primer-trim statistics are reported separately.
+ai: none
