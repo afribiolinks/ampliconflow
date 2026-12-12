@@ -51,7 +51,7 @@ samples <- sub("(\\.filtered)?\\.fastq\\.gz$", "", basename(fns))
 dir.create("filt", showWarnings = FALSE)
 filt <- file.path("filt", paste0(samples, ".fastq.gz"))
 # Callahan et al. 2019 (full-length 16S HiFi): minQ = 3, no truncation, no phiX screen
-filt_args <- list(fnFs = fns, filFs = filt, minQ = 3, maxN = 0, maxEE = maxee,
+filt_args <- list(fwd = fns, filt = filt, minQ = 3, maxN = 0, maxEE = maxee,
                   rm.phix = FALSE, compress = TRUE, multithread = threads, verbose = TRUE)
 if (minlen > 0) filt_args$minLen <- minlen
 if (maxlen > 0) filt_args$maxLen <- maxlen
