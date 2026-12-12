@@ -78,7 +78,7 @@ jobs:
           - profile: test_its
             extra: ''
           - profile: test
-            extra: "--run_diffabund true --da_formula '~ batch + condition' --tax_method blast_lca --tree_tool iqtree --save_reads true"
+            extra: "--run_diffabund true --da_formula 'batch + condition' --tax_method blast_lca --tree_tool iqtree --save_reads true"
           - profile: test
             extra: "--build_phylogeny false --run_multiqc false --run_decontam false --run_diversity false --tax_method sintax"
     steps:
