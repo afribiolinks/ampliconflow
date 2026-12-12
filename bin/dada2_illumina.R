@@ -74,7 +74,7 @@ filtFs <- file.path("filt", paste0(samples, "_F.fastq.gz"))
 filtRs <- file.path("filt", paste0(samples, "_R.fastq.gz"))
 
 filt_args <- list(
-  fnFs = fnsF, filFs = filtFs, fnRs = fnsR, filRs = filtRs,
+  fwd = fnsF, filt = filtFs, rev = fnsR, filt.rev = filtRs,
   truncQ = truncQ, maxN = 0, maxEE = c(maxeeF, maxeeR),
   rm.phix = TRUE, compress = TRUE, multithread = threads, verbose = TRUE
 )
