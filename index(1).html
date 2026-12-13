@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmpliconFlow — Afribiolink Scientific</title>
+<meta name="description" content="AmpliconFlow: free, open-source 16S, ITS and shotgun metagenome analysis that runs in your web browser or on your own computer. Developed by Afribiolink Scientific.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="brand-bar" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo-mark.png" alt="Afribiolink Scientific logo" width="46" height="46"><span><b>AmpliconFlow</b><small>by Afribiolink Scientific</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="user-guide.html">User guide</a>
+      <a href="app/">Open the app</a>
+      <a href="https://github.com/afribiolinks/ampliconflow">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Free and open source · MIT License</span>
+        <h1>Microbiome analysis <span class="hl">in your web browser</span></h1>
+        <p class="lead">AmpliconFlow turns 16S, ITS and shotgun metagenome sequencing reads into taxonomic profiles, diversity statistics,
+          publication-ready figures and a methods paragraph. No installation or command line is needed, and your data never leaves your computer.</p>
+        <div class="btns">
+          <a class="btn primary" href="app/">Open the app</a>
+          <a class="btn alt" href="https://github.com/afribiolinks/ampliconflow/releases/latest">Download the offline app</a>
+          <a class="btn" href="user-guide.html">Read the user guide</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="How it works">
+        <div class="title">Four steps, a few minutes</div>
+        <ol>
+          <li>Choose your data: 16S, ITS or shotgun; Illumina, PacBio or Nanopore.</li>
+          <li>Drag in your FASTQ files (plain or .gz), or try the example data.</li>
+          <li>Mark blanks and mock communities, and give each sample a group.</li>
+          <li>Run, then download figures, tables and the report.</li>
+        </ol>
+        <p class="note tip" style="margin:14px 0 0"><b>Private by design:</b> files are read by your browser and are never uploaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="what">
+    <div class="wrap">
+      <h2>What it analyses</h2>
+      <p class="intro">One tool for the common microbiome experiments, with the same report for every data type.</p>
+      <div class="grid">
+        <div class="card"><div class="icon" aria-hidden="true">16S</div><h3>Bacteria and archaea</h3>
+          <p>16S rRNA amplicons against NCBI RefSeq or GTDB release 232 (74,078 species): every read classified, or exact sequence variants (ASVs) with a phylogenetic tree. Chloroplast and mitochondria reads are recognised.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">ITS</div><h3>Fungi</h3>
+          <p>ITS amplicons against UNITE 10.2 (112,579 fungal species hypotheses) or NCBI RefSeq fungal ITS, with identity thresholds for each rank.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">WGS</div><h3>Shotgun metagenomes <span class="tag">preview</span></h3>
+          <p>Taxonomic profile from 16S rRNA reads and antibiotic resistance genes (NCBI AMRFinderPlus), with copies per 16S rRNA gene; Illumina, PacBio HiFi and Nanopore. Also as a separate app: <a href="app/ampliconflow-shotgun.html">AmpliconFlow Shotgun</a>. <i>Preview: tested on simulated reads; validation on real data against Kraken 2 and AMRFinderPlus is in progress.</i></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <h2>Ready for publication</h2>
+      <p class="intro">Everything a methods section and a reviewer ask for, in one report.</p>
+      <div class="grid">
+        <div class="card"><h3>Quality control</h3><p>FastQC-style read quality, read filtering on merged pairs, automatic primer removal and truncation, chimera checks.</p></div>
+        <div class="card"><h3>Three classifiers</h3><p>Kaiju-style alignment (default), Kraken 2-style k-mers with Bracken, and the naive Bayes classifier used by DADA2 and QIIME 2.</p></div>
+        <div class="card"><h3>Diversity and statistics</h3><p>Observed, Chao1, Shannon, Simpson, Faith's PD; Bray–Curtis and UniFrac with PCoA; PERMANOVA, Kruskal–Wallis and differential abundance.</p></div>
+        <div class="card"><h3>Contamination</h3><p>decontam's prevalence rule against blanks, and a warning when common kit and reagent contaminants dominate.</p></div>
+        <div class="card"><h3>Figures and tables</h3><p>Every figure as a high-resolution PNG, abundance tables for every rank, Kraken and Bracken reports, phyloseq files for R.</p></div>
+        <div class="card"><h3>Methods and references</h3><p>A methods paragraph with your settings and numbers filled in, the reference list, and a single-file HTML report to share.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="validation">
+    <div class="wrap">
+      <h2>Checked against the standard tools</h2>
+      <p class="intro">The app was compared with the original programs on the same reference sequences, using the public mothur MiSeq SOP data
+        (with a mock community of 20 known strains) and a PacBio HiFi sample. <a href="https://github.com/afribiolinks/ampliconflow/blob/main/demo/validation/VALIDATION.md">Full validation report</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Compared with</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>DADA2 1.30 (ASVs)</td><td>224 of DADA2's 232 ASVs found, holding 99.96% of its reads; all 20 mock strains recovered exactly</td></tr>
+            <tr><td>DADA2 assignTaxonomy</td><td>No ASV given a different name at any rank (naive Bayes, 80% bootstrap)</td></tr>
+            <tr><td>phyloseq / vegan</td><td>Faith's PD and UniFrac identical to 10<sup>−15</sup>; PERMANOVA Early vs Late R² 0.43 in both</td></tr>
+            <tr><td>MAFFT + FastTree (QIIME 2)</td><td>UniFrac from the app's tree correlates r = 0.985 (unweighted) and 0.995 (weighted)</td></tr>
+            <tr><td>Kraken 2.1.3 + Bracken</td><td>Genus profiles within Bray–Curtis 0.04 on the mock community and the PacBio sample</td></tr>
+            <tr><td>Known mock communities (3)</td><td>Genus precision and distance to the true composition as good as real DADA2; family shares within 0.12–0.65 percentage points of DADA2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ways">
+    <div class="wrap">
+      <h2>Two ways to use it</h2>
+      <div class="grid two">
+        <div class="card"><h3>The app <span class="tag">no installation</span></h3>
+          <p>Open it in Chrome, Edge, Firefox or Safari, or download the offline version for Windows, Mac or Linux. The offline version needs only Python 3.8 or newer.</p>
+          <div class="btns"><a class="btn primary" href="app/">Open the app</a><a class="btn alt" href="app/ampliconflow-shotgun.html">Open AmpliconFlow Shotgun</a><a class="btn" href="user-guide.html#install">Install offline</a></div></div>
+        <div class="card"><h3>The Nextflow pipeline <span class="tag">servers and HPC</span></h3>
+          <p>For large projects: DADA2, SILVA / GTDB / UNITE, decontam, ANCOM-BC2, Kraken 2 + Bracken, with Docker, Singularity or Conda.</p>
+          <div class="btns"><a class="btn alt" href="https://github.com/afribiolinks/ampliconflow#readme">Pipeline documentation</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap grid two">
+      <div>
+        <img class="brand-logo" src="assets/logo.png" alt="Afribiolink Scientific" width="900" height="754">
+        <h2>About</h2>
+        <p>AmpliconFlow is developed and maintained by <b>Afribiolink Scientific</b> through <b>Afribiolink Academy</b>, to make
+          microbiome analysis accessible to researchers and students without bioinformatics support or computing infrastructure.</p>
+        <p>Training, workshops and collaboration: <a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a> ·
+          <a href="https://afribiolinks.com">afribiolinks.com</a></p>
+      </div>
+      <div>
+        <h2>Cite</h2>
+        <p>Afribiolink Academy (2026). <i>AmpliconFlow</i> (version 0.9.0) [software]. Afribiolink Scientific. https://github.com/afribiolinks/ampliconflow</p>
+        <p>Please also cite the methods named in the report's reference list. AmpliconFlow is released under the <a href="https://github.com/afribiolinks/ampliconflow/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Afribiolink Scientific</h4>
+        <p>AmpliconFlow is an open-source project of Afribiolink Academy.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a></li>
+          <li><a href="https://afribiolinks.com">afribiolinks.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="user-guide.html">User guide</a></li>
+          <li><a href="https://github.com/afribiolinks/ampliconflow">Source code on GitHub</a></li>
+          <li><a href="https://github.com/afribiolinks/ampliconflow/issues">Report a problem</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Afribiolink Scientific. Released under the <a href="https://github.com/afribiolinks/ampliconflow/blob/main/LICENSE">MIT License</a>.
+      Reference data: NCBI RefSeq, GTDB (CC BY-SA 4.0), UNITE (CC BY 4.0) and NCBI AMRFinderPlus.</p>
+  </div>
+</footer>
+</body>
+</html>

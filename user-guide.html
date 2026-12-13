@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide — AmpliconFlow</title>
+<meta name="description" content="How to install and use AmpliconFlow for 16S, ITS and shotgun metagenome analysis, step by step, without the command line.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="brand-bar" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo-mark.png" alt="Afribiolink Scientific logo" width="46" height="46"><span><b>AmpliconFlow</b><small>by Afribiolink Scientific</small></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="user-guide.html" aria-current="page">User guide</a>
+      <a href="app/">Open the app</a>
+      <a href="https://github.com/afribiolinks/ampliconflow">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap guide">
+  <nav class="toc" aria-label="On this page">
+    <b>User guide</b>
+    <a href="#start">Quick start</a>
+    <a href="#install">Install offline</a>
+    <a href="#data">Your data</a>
+    <a href="#steps">Running an analysis</a>
+    <a href="#methods">Choosing a method</a>
+    <a href="#controls">Blanks and mocks</a>
+    <a href="#results">Results and report</a>
+    <a href="#shotgun">Shotgun metagenomes</a>
+    <a href="#limits">Large files</a>
+    <a href="#pipeline">Nextflow pipeline</a>
+    <a href="#help">Problems and help</a>
+  </nav>
+
+  <article>
+    <h2 id="start">Quick start</h2>
+    <p>AmpliconFlow runs in your web browser. Your sequencing files are read on your own computer and are never uploaded.</p>
+    <ol class="steps">
+      <li><h3>Open the app</h3><p>Go to <a href="app/">the app</a> in Chrome, Edge, Firefox or Safari. For shotgun data only, you can also use <a href="app/ampliconflow-shotgun.html">AmpliconFlow Shotgun</a>.</p></li>
+      <li><h3>Try the example</h3><p>The app opens with example data loaded. Press <b>Run</b> to see a complete report in about a minute.</p></li>
+      <li><h3>Use your own files</h3><p>Choose your data type and platform, drag in your FASTQ files, check the sample list, then press <b>Run</b>.</p></li>
+    </ol>
+    <p class="note tip"><b>Private by design.</b> Nothing leaves your computer, so the app is suitable for unpublished and clinical data.</p>
+
+    <h2 id="install">Install offline</h2>
+    <p>The offline version works without internet: useful for slow connections, field work and teaching rooms.</p>
+    <ol>
+      <li>Download <b>ampliconflow-local.zip</b> (all data types) or <b>ampliconflow-shotgun-local.zip</b> (shotgun only) from the <a href="https://github.com/afribiolinks/ampliconflow/releases/latest">latest release</a>.</li>
+      <li>Unzip it (right-click → <b>Extract All…</b> on Windows).</li>
+      <li>Start it:
+        <ul>
+          <li><b>Windows:</b> double-click <code>start_windows.bat</code>.</li>
+          <li><b>Mac or Linux:</b> open a terminal in the folder and run <code>python3 app.py</code>.</li>
+        </ul>
+      </li>
+      <li>The app opens in your browser. Keep the small window that started it open while you work.</li>
+    </ol>
+    <p class="note"><b>Requirement:</b> Python 3.8 or newer (free from <a href="https://www.python.org/downloads/">python.org</a>; on Windows, tick “Add Python to PATH” when installing). No other software is needed.</p>
+
+    <h2 id="data">Your data</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data type</th><th>What it is</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><td><b>16S</b></td><td>Bacterial and archaeal amplicons (e.g. V3–V4, V4, full-length)</td><td>Taxonomy against NCBI RefSeq or GTDB, diversity, statistics</td></tr>
+          <tr><td><b>ITS</b></td><td>Fungal amplicons (ITS1, ITS2, full ITS)</td><td>Taxonomy against UNITE or NCBI RefSeq ITS</td></tr>
+          <tr><td><b>Shotgun</b> <span class="tag" style="white-space:nowrap">preview</span></td><td>Whole-genome sequencing of a community</td><td>Profile from 16S rRNA reads, antibiotic resistance genes per 16S copy. Preview: tested on simulated reads, not yet validated on real data, so check important results with Kraken 2 and AMRFinderPlus</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><b>Platforms:</b> Illumina (paired-end or single-end), PacBio HiFi, Oxford Nanopore.</li>
+      <li><b>Files:</b> FASTQ or FASTA, plain or compressed (<code>.gz</code>), and PacBio unaligned BAM.</li>
+      <li><b>Pairs:</b> read 1 and read 2 are matched by name (<code>_R1</code>/<code>_R2</code>, <code>_1</code>/<code>_2</code>).</li>
+      <li><b>Public data:</b> enter an ENA or SRA run, sample or project accession to stream the reads straight from ENA.</li>
+    </ul>
+
+    <h2 id="steps">Running an analysis</h2>
+    <ol class="steps">
+      <li><h3>Choose the data type and platform</h3><p>16S, ITS or shotgun; Illumina, PacBio or Nanopore. Sensible settings are filled in for each platform.</p></li>
+      <li><h3>Add your files</h3><p>Drag files or a whole folder onto the page, or enter accessions. The app finds the samples and pairs the reads.</p></li>
+      <li><h3>Describe your samples</h3><p>Mark each sample as a sample, blank or mock community, and give it a group (for example <i>treatment</i> or <i>control</i>). You can also import a sample sheet (CSV); a template is provided.</p></li>
+      <li><h3>Set primers and method</h3><p>Pick your primer pair from the list, or leave it on automatic. Choose how to analyse (see <a href="#methods">Choosing a method</a>).</p></li>
+      <li><h3>Run</h3><p>Progress is shown sample by sample. When it finishes, the report opens on the same page.</p></li>
+    </ol>
+    <p class="note warn"><b>Check your primers.</b> If the primers you enter are not found in the reads, the app tells you before running, so you can correct them.</p>
+
+    <h2 id="methods">Choosing a method</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Method</th><th>Best for</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sequence variants</b> (ASVs, DADA2-style)</td><td>Illumina amplicons with known primers; publications that report ASVs</td><td>Exact sequence variants, naive Bayes taxonomy, phylogenetic tree, Faith's PD and UniFrac</td></tr>
+          <tr><td><b>Classify every read</b>, Kaiju-style</td><td>Long reads (PacBio, Nanopore), quick profiles, samples with unknown primers</td><td>Every read named as deep as its identity allows (species ≥ 99.5%, genus ≥ 94.5%)</td></tr>
+          <tr><td><b>Classify every read</b>, Kraken 2-style + Bracken</td><td>Comparing with Kraken / Bracken studies</td><td>Kraken-format reports and Bracken tables with NCBI taxids</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The reference database is chosen in the same step: NCBI RefSeq (default) or GTDB for 16S, and UNITE or NCBI RefSeq for ITS.</p>
+
+    <h2 id="controls">Blanks and mock communities</h2>
+    <ul>
+      <li><b>Blanks</b> (extraction or PCR negatives) are used to flag likely contaminants with decontam's prevalence method. They are left out of diversity and statistics.</li>
+      <li><b>Mock communities</b> of known composition are reported separately, so you can see how close the result is to the expected mix.</li>
+      <li>The report also warns when well-known kit and reagent contaminants make up a large share of a sample.</li>
+    </ul>
+
+    <h2 id="results">Results and report</h2>
+    <ul>
+      <li><b>Quality control:</b> read quality, length and GC content, and how many reads passed each step.</li>
+      <li><b>Composition:</b> bar charts, heat map and tables at every rank, plus a Krona chart.</li>
+      <li><b>Diversity:</b> Observed, Chao1, Shannon, Simpson and Faith's PD; Bray–Curtis and UniFrac with PCoA.</li>
+      <li><b>Statistics:</b> PERMANOVA, Kruskal–Wallis and differential abundance between groups.</li>
+      <li><b>Downloads:</b> every figure as a high-resolution PNG, abundance tables, Kraken and Bracken reports, phyloseq files for R, and a Newick tree.</li>
+      <li><b>Methods:</b> a ready-to-use methods paragraph with your settings and numbers, and the reference list.</li>
+      <li><b>Save report (.html):</b> one file with every chart and table, to share with colleagues or keep with your data.</li>
+    </ul>
+
+    <h2 id="shotgun">Shotgun metagenomes <span class="tag">preview</span></h2>
+    <p>Every read is screened against the 16S rRNA genes (taxonomic profile) and the NCBI AMRFinderPlus catalogue of acquired antibiotic resistance genes. Resistance genes are reported per 16S copy, so samples can be compared even when their sequencing depth differs. Long reads (PacBio HiFi, Nanopore) are screened in overlapping windows, so several genes on one read are each found.</p>
+    <p class="note warn"><b>Preview.</b> The shotgun mode has been tested on simulated reads but not yet validated against standard tools on real data. Check important results with Kraken 2 and AMRFinderPlus.</p>
+
+    <h2 id="limits">Large files</h2>
+    <ul>
+      <li>No limit on file size, number of reads or read length: every mode reads the files in a stream, sample by sample, and keeps only the results.</li>
+      <li>Large projects just take longer. A shotgun sample of 10 million reads takes about 5–6 minutes on a typical laptop.</li>
+      <li>Tick <b>Quick preview</b> to analyse only the first part of each file and check your settings before a full run.</li>
+    </ul>
+
+    <h2 id="pipeline">Nextflow pipeline</h2>
+    <p>For large projects on servers or HPC, the same repository contains a Nextflow pipeline (DADA2, SILVA / GTDB / UNITE, decontam, ANCOM-BC2, Kraken 2 + Bracken) that runs with Docker, Singularity or Conda. See the <a href="https://github.com/afribiolinks/ampliconflow#readme">pipeline documentation</a>.</p>
+
+    <h2 id="help">Problems and help</h2>
+    <details><summary>The app is slow to start</summary><p>On the first visit the app downloads its reference database. This happens once; afterwards it starts quickly. The offline version has the databases included.</p></details>
+    <details><summary>No reads passed filtering</summary><p>Usually the primers are wrong for your data, or the truncation lengths are too long for your reads. Check the primer pair, or set the primers to automatic.</p></details>
+    <details><summary>Samples are not paired correctly</summary><p>Make sure read 1 and read 2 file names differ only by <code>_R1</code>/<code>_R2</code> (or <code>_1</code>/<code>_2</code>).</p></details>
+    <details><summary>The offline app does not open</summary><p>Check that Python 3.8 or newer is installed. On Windows, reinstall Python with “Add Python to PATH” ticked, then double-click <code>start_windows.bat</code> again.</p></details>
+    <p>Still stuck? <a href="https://github.com/afribiolinks/ampliconflow/issues">Report a problem on GitHub</a> or write to <a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Afribiolink Scientific</h4>
+        <p>AmpliconFlow is an open-source project of Afribiolink Academy.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a></li>
+          <li><a href="https://afribiolinks.com">afribiolinks.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="https://github.com/afribiolinks/ampliconflow">Source code on GitHub</a></li>
+          <li><a href="https://github.com/afribiolinks/ampliconflow/issues">Report a problem</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Afribiolink Scientific. Released under the <a href="https://github.com/afribiolinks/ampliconflow/blob/main/LICENSE">MIT License</a>.
+      Reference data: NCBI RefSeq, GTDB (CC BY-SA 4.0), UNITE (CC BY 4.0) and NCBI AMRFinderPlus.</p>
+  </div>
+</footer>
+</body>
+</html>
