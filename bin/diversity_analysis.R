@@ -251,8 +251,8 @@ p_alpha <- ggplot(adf, aes(x = group, y = .data[[y_col]])) +
 ggsave("diversity_alpha.png", p_alpha, width = 7, height = 5, dpi = 150)
 
 # ---- phyloseq object (all samples, raw counts) -----------------------------------
-ps <- phyloseq(otu_table(counts, taxa_are_rows = TRUE))
-if (!is.null(meta)) sample_data(ps) <- sample_data(meta[colnames(counts), , drop = FALSE])
+ps <- otu_table(counts, taxa_are_rows = TRUE)
+if (!is.null(meta)) ps <- phyloseq(ps, sample_data(meta[colnames(counts), , drop = FALSE]))
 if (has_tree && all(rownames(counts) %in% tree$tip.label)) ps <- merge_phyloseq(ps, phy_tree(tree))
 saveRDS(ps, "phyloseq_object.Rds")
 
