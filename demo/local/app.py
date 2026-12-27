@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-__version__ = "0.9.0"
+__version__ = "0.9.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # the page and its data: "app" next to this file (ZIP download) or "site" inside the installed package
 SITE = next((d for d in (os.path.join(HERE, "app"), os.path.join(HERE, "site")) if os.path.isfile(os.path.join(d, "index.html"))), os.path.join(HERE, "app"))

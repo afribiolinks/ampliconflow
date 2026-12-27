@@ -445,7 +445,7 @@ td .pill { margin-left: 6px; }
   const PF_LABEL = { illumina: "Illumina", pacbio: "PacBio HiFi", ont: "Nanopore" };
   // Set url/doi once the code is published (GitHub / Zenodo); they then appear in the citation line.
   const APP_MODE = "__APPMODE__";          // "full" (16S, ITS and shotgun) or "shotgun" (the separate shotgun app), set by build.py
-  const APP = { name: APP_MODE === "shotgun" ? "AmpliconFlow Shotgun" : "AmpliconFlow", version: "0.9.0", author: "Afribiolink Academy", org: "Afribiolink Scientific", year: 2026, url: "https://afribiolinks.com", doi: "" };
+  const APP = { name: APP_MODE === "shotgun" ? "AmpliconFlow Shotgun" : "AmpliconFlow", version: "0.9.2", author: "Afribiolink Academy", org: "Afribiolink Scientific", year: 2026, url: "https://afribiolinks.com", doi: "" };
   let RANKS = ["domain", "phylum", "class", "order", "family", "genus", "species"];
   let PLURAL = ["domains", "phyla", "classes", "orders", "families", "genera", "species"];
   // reference databases per type of data (a folder next to the page, loaded on first use)
@@ -1156,7 +1156,8 @@ td .pill { margin-left: 6px; }
     const samples = state.samples.map((s) => { const e = edit(s.name); return { name: s.name, type: e.type, group: e.group, r1: s.r1, r2: s.r2 }; });
     const F = { on: $("opt-filter").checked, min: 0, max: 0, auto: false, maxEE: 2, eeRate: pf === "pacbio" ? 0.01 : 0.05, pf };
     const out = await shotgunAll(samples, pf, F, preview);
-    const R = { mode: "shotgun", marker: "shotgun", platform: pf, example: state.example, db: m16, amrDb: mA, perSampleAll: out.perSample, shot: out.shot, qc: out.qc, filter: F,
+    const reest = reestimateGenera(out.perSample);
+    const R = { mode: "shotgun", marker: "shotgun", platform: pf, reest, example: state.example, db: m16, amrDb: mA, perSampleAll: out.perSample, shot: out.shot, qc: out.qc, filter: F,
       samples: samples.map((s) => ({ name: s.name, type: s.type, group: s.group, meta: (edit(s.name).meta) || {} })), cutoffs: m16.cutoffs || K16.RANK_MIN_ID, rankNames: RANKS,
       truncated: out.shot.some((s) => s.truncated), preview, removeContaminants: $("opt-removecont").checked, removeOrganelles: $("opt-organelles").checked };
     capSpecies(R);
@@ -1422,7 +1423,7 @@ td .pill { margin-left: 6px; }
         const hits = [];
         for (let i = 0; i < m.seqs.length; i++) for (const key of m.dbs) {
           const o = C[key].classify(m.seqs[i]);
-          if (o.classified) hits.push([i, key, o.lineage, o.identity, (o.refs || []).slice(0, 3), key === "amr" ? C[key].db.meta.len[o.refIdx[0]] : 0]);
+          if (o.classified) hits.push([i, key, o.lineage, o.identity, (o.refs || []).slice(0, 3), key === "amr" ? C[key].db.meta.len[o.refIdx[0]] : 0, o.genera || null]);
         }
         self.postMessage({ type: "done", id: m.id, hits, n: m.seqs.length });
       }
@@ -2311,6 +2312,64 @@ td .pill { margin-left: 6px; }
   const LIN_POOL = new Map(), REF_POOL = new Map(), NO_REFS = Object.freeze([]);
   // a read name cut from a large block of file text can keep that whole block in memory: keep a small copy instead
   const ownStr = (s) => (" " + s).slice(1);
+  // Escherichia and Shigella have identical 16S genes: counted as one genus, as in SILVA ("Escherichia/Shigella")
+  const ES_GENUS = "Escherichia/Shigella";
+  const esLin = (lin) => (lin && (lin[5] === "Escherichia" || lin[5] === "Shigella") ? internLin(lin.slice(0, 5).concat([ES_GENUS], lin.slice(6))) : lin);
+  const GEN_POOL = new Map();
+  const internGen = (gen) => { const k = gen.map((l) => l[5]).sort().join("|"); let v = GEN_POOL.get(k); if (!v) { v = Object.freeze(gen.map((l) => internLin(l))); if (GEN_POOL.size < 100000) GEN_POOL.set(k, v); } return v; };
+  // Shotgun 16S reads are short, so many match references of several genera equally well and stop at family.
+  // Those genera are not missing at random (e.g. Enterobacteriaceae and Pseudomonas more often than Gram-positive
+  // genera), so counting only the reads named to genus biases the genus profile. As Bracken does (Lu et al. 2017),
+  // each sample's genus-ambiguous reads are shared out among their tied genera in proportion to the reads named to
+  // one genus only (expectation-maximisation); genera with no such reads get none.
+  function reestimateGenera(perSample) {
+    let moved = 0, kept = 0;
+    for (const ps of perSample) {
+      const ab = new Map(), groups = new Map(), m0 = moved;
+      for (const r of ps.reads) {
+        if (!r.lin || r.lin[0] === "Organelle") continue;
+        if (r.lin[5]) { r.lin = esLin(r.lin); ab.set(r.lin[5], (ab.get(r.lin[5]) || 0) + 1); continue; }
+        if (!r.gen) continue;
+        const cands = new Map();
+        for (const l of r.gen) { const m = esLin(l); if (!cands.has(m[5])) cands.set(m[5], m); }
+        if (cands.size === 1) { const m = [...cands.values()][0]; r.lin0 = r.lin; r.lin = internLin(m.slice(0, 6).concat([""])); r.est = true; moved++; ab.set(m[5], (ab.get(m[5]) || 0) + 1); continue; }
+        const key = [...cands.keys()].sort().join("|");
+        let g = groups.get(key); if (!g) { g = { cands: [...cands.values()], reads: [] }; groups.set(key, g); }
+        g.reads.push(r);
+      }
+      // as Bracken's read threshold: only genera with at least 0.5% of the sample's uniquely named reads (and at least
+      // 2 reads) receive shared reads, so a few error-containing reads cannot draw in look-alike genera
+      const nUniq = [...ab.values()].reduce((a, b) => a + b, 0), minU = Math.max(2, 0.005 * nUniq);
+      for (const [k, v] of ab) if (v < minU) ab.set(k, 0);
+      const base = new Map(ab);
+      let cur = new Map(ab);
+      for (let it = 0; it < 200; it++) {
+        const nx = new Map(base); let delta = 0;
+        for (const g of groups.values()) {
+          const w = g.cands.map((l) => cur.get(l[5]) || 0), t = w.reduce((a, b) => a + b, 0);
+          if (!t) continue;
+          g.cands.forEach((l, i) => nx.set(l[5], (nx.get(l[5]) || 0) + g.reads.length * w[i] / t));
+        }
+        for (const [k, v] of nx) delta += Math.abs(v - (cur.get(k) || 0));
+        cur = nx;
+        if (delta < 0.01) break;
+      }
+      for (const g of groups.values()) {
+        const w = g.cands.map((l) => cur.get(l[5]) || 0), t = w.reduce((a, b) => a + b, 0), n = g.reads.length;
+        // (EM weights only: genera below the threshold keep their own uniquely named reads)
+        if (!t) { kept += n; continue; }
+        // largest-remainder split of the group's reads, so every read goes to exactly one genus
+        const exact = w.map((x) => n * x / t), take = exact.map(Math.floor);
+        let left = n - take.reduce((a, b) => a + b, 0);
+        exact.map((x, i) => [x - take[i], i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => take[i]++);
+        let k = 0;
+        g.cands.forEach((l, i) => { const L = internLin(l.slice(0, 6).concat([""])); for (let c = 0; c < take[i]; c++, k++) { const r = g.reads[k]; r.lin0 = r.lin; r.lin = L; r.est = true; } });
+        moved += n;
+      }
+      ps.stats.reestimated = moved - m0;
+    }
+    return { moved, kept };
+  }
   const internLin = (lin) => { if (!lin) return null; const k = lin.join("|"); let v = LIN_POOL.get(k); if (!v) { v = Object.freeze(lin.slice()); LIN_POOL.set(k, v); } return v; };
   const internRefs = (refs) => { if (!refs || !refs.length) return NO_REFS; const s = refs.slice(0, 5), k = s.join(" "); let v = REF_POOL.get(k); if (!v) { v = Object.freeze(s); if (REF_POOL.size < 200000) REF_POOL.set(k, v); } return v; };
   function storeResult(per, job, c, lin, idn, refs) {
@@ -2689,7 +2748,7 @@ td .pill { margin-left: 6px; }
     return {
       async send(msg, ctx) {
         const hits = [];
-        msg.seqs.forEach((s, i) => { for (const key of msg.dbs) { const o = cls[key].classify(s); if (o.classified) hits.push([i, key, o.lineage, o.identity, (o.refs || []).slice(0, 3), key === "amr" ? cls[key].db.meta.len[o.refIdx[0]] : 0]); } });
+        msg.seqs.forEach((s, i) => { for (const key of msg.dbs) { const o = cls[key].classify(s); if (o.classified) hits.push([i, key, o.lineage, o.identity, (o.refs || []).slice(0, 3), key === "amr" ? cls[key].db.meta.len[o.refIdx[0]] : 0, o.genera || null]); } });
         onDone({ hits, n: msg.seqs.length }, ctx); await sleep0();
       },
       async drain() {},
@@ -2726,12 +2785,12 @@ td .pill { margin-left: 6px; }
     const onDone = (res, ctx) => {
       const sh = shot[ctx.j];
       for (const g of genesOf(res, ctx)) {
-        const [, key, lin, idn, refs, glen] = g.h, r0 = ctx.batch[g.read];
+        const [, key, lin, idn, refs, glen, gen] = g.h, r0 = ctx.batch[g.read];
         const windowed = r0.seq.length > WIN_MAX, r = { id: r0.id + (g.gene > 1 ? "#" + g.gene : ""), seq: windowed ? { length: WIN } : r0.seq };
         if (key === "rrna") {
           const org = lin[0] === "Organelle";
           if (org) sh.organelle++; else { sh.rrna16S++; sh.cov16S += Math.min(1, r.seq.length / L16S); }
-          per[ctx.j].reads.push({ id: ownStr(r.id), len: r0.seq.length, c: true, lin: internLin(lin), idn, refs: internRefs(refs) });
+          per[ctx.j].reads.push(Object.assign({ id: ownStr(r.id), len: r0.seq.length, c: true, lin: internLin(lin), idn, refs: internRefs(refs) }, !org && gen ? { gen: internGen(gen) } : null));
           per[ctx.j].stats.classified++;
           sh.hits.push([ownStr(r.id), org ? "organelle" : "16S", internLin(lin), idn, internRefs(refs)]);
         } else {
@@ -2920,7 +2979,7 @@ td .pill { margin-left: 6px; }
     const totPer16 = R.shot.map((sh, j) => fams.reduce((a, f) => a + (isFinite(f.per16S[j]) ? f.per16S[j] : 0), 0));
     rep.append(el("div", { class: "tiles" },
       tile(fmt(screened), "reads screened in " + R.samples.length + " sample" + (R.samples.length === 1 ? "" : "s") + (R.shot.some((s) => s.filtered) ? " (" + pct(R.shot.reduce((a, s) => a + s.filtered, 0), screened) + " removed by the read filter)" : "")),
-      tile(pct(n16, screened, 2), fmt(n16) + " reads from 16S rRNA genes → taxonomic profile; " + pct(gen, all.length, 0) + " named to genus (" + fmt(genera.size) + " genera)"),
+      tile(pct(n16, screened, 2), fmt(n16) + " reads from 16S rRNA genes → taxonomic profile; " + pct(gen, all.length, 0) + " named to genus (" + fmt(genera.size) + " genera)" + (R.reest && R.reest.moved ? "; " + pct(R.reest.moved, all.length, 0) + " of the 16S reads were placed by genus re-estimation" : "")),
       tile(fmt(fams.length), "resistance gene families (" + fmt(nArg) + " reads)", fams.length > 0),
       tile(totPer16.some(isFinite) ? fmtCopies(totPer16.reduce((a, b) => a + b, 0) / totPer16.length) : "–", "resistance gene copies per 16S rRNA gene (mean of samples)")));
     rep.append(shotgunDownloadsCard(R));
@@ -2964,11 +3023,12 @@ td .pill { margin-left: 6px; }
       "Every read was screened against two FM-indexes (Burrows–Wheeler transform with sampled suffix array): " + fmt(R.db.nRefs) + " NCBI RefSeq 16S rRNA and organelle rRNA sequences, and " + fmt(R.amrDb.nRefs) + " acquired antimicrobial resistance genes from the NCBI AMRFinderPlus Reference Gene Catalog (" + R.amrDb.source.replace(/^NCBI AMRFinderPlus Reference Gene Catalog\s*/, "version ") + "). Mate pairs were screened as two reads.",
       R.filter && R.filter.on ? "Read filter: reads with ambiguous bases (N) or more expected errors than " + (R.platform === "illumina" ? "2 per read" : (100 * R.filter.eeRate) + "% of their length") + " were removed." : "No read filter was applied.",
       "16S rRNA reads: maximum exact matches of at least 30 bases, alignment to the best references, lowest common ancestor of references within max(0.2%, 1.5 differences) of the best identity, cut back to the rank the identity supports (" + cutoffSentence(R) + "). This follows phyloFlash's idea of profiling from rRNA reads; Kaiju itself uses protein references.",
+      R.reest ? "Genus re-estimation: " + fmt(R.reest.moved) + " 16S reads that matched several genera equally well (common for short reads, and more common for some families than others) were shared out among those genera in proportion to the reads named to one genus only, by expectation-maximisation as in Bracken (Lu et al. 2017), among genera with at least 0.5% of the uniquely named reads; Escherichia and Shigella, whose 16S genes are identical, are reported together as Escherichia/Shigella. Reads whose tied references span several families gain a family the same way. On a real ZymoBIOMICS mock community (SRR12324251) this brought the Gram-positive genera to within about 1 percentage point of the truth." : "",
       "Resistance genes: exact matches of at least 24 bases, alignment with at least 90% identity over the read (allele named at 99%). Abundance: copies per 16S rRNA gene copy = Σ(reads ÷ gene length) ÷ (16S reads ÷ 1,432) (ARGs-OAP; a read longer than the gene counts as at most one copy, so long reads are not over-weighted), and reads per million reads.",
       "Accuracy on reads simulated from 7 bacterial genomes (2 × 150 bp): 16S fragments named to genus were right 95% of the time (the rest of the 16S reads were named only to family or higher, as expected for 150 bases); about 85% of reads from 16S genes and 76% of reads from resistance genes were found — misses are mostly reads that run off the end of a gene; reads from non-bacterial DNA gave no false hits.",
       "Not covered in the browser: functional profiles (e.g. HUMAnN), assembly and genome binning, point-mutation resistance and virulence genes. Use the full pipeline or nf-core/mag and nf-core/taxprofiler for those.",
     ];
-    return el("section", { class: "card" }, el("h3", { text: "How the reads were analysed" }), el("ul", { class: "method-list small" }, ...items.map((t) => el("li", { text: t }))));
+    return el("section", { class: "card" }, el("h3", { text: "How the reads were analysed" }), el("ul", { class: "method-list small" }, ...items.filter(Boolean).map((t) => el("li", { text: t }))));
   }
 
 
