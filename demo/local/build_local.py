@@ -29,9 +29,17 @@ DATA = tuple(opts["data"].split(",")) if "data" in opts else ("db", "db_its", "d
 VERSION = re.search(r'__version__ = "([^"]+)"', open(os.path.join(HERE, "app.py")).read()).group(1)
 
 
+CDN_JSZIP = '<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>'
+
+
+def offline(page):
+    """The offline app loads its own copy of JSZip instead of the CDN one (no network request at all)."""
+    return page.replace(CDN_JSZIP, '<script src="vendor/jszip.min.js"></script>')
+
+
 def fill_site(dst):
     os.makedirs(os.path.join(dst, "vendor"), exist_ok=True)
-    page = open(os.path.join(site, PAGE), encoding="utf-8").read()
+    page = offline(open(os.path.join(site, PAGE), encoding="utf-8").read())
     doc = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + page + '\n</html>\n')
     with open(os.path.join(dst, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
@@ -51,7 +59,7 @@ for f in ("app.py", "start_windows.bat", "start_mac_linux.sh", "requirements.txt
     src = f if f.endswith(".txt") else f + ".txt"
     shutil.copy(os.path.join(HERE, f), os.path.join(sk, src))
     kit_files.append([src, f])
-_page = open(os.path.join(site, PAGE), encoding="utf-8").read()
+_page = offline(open(os.path.join(site, PAGE), encoding="utf-8").read())
 with open(os.path.join(sk, "index.html.txt"), "w", encoding="utf-8", newline="\n") as fh:
     fh.write('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
              '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + _page + '\n</html>\n')

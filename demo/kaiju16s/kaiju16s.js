@@ -251,7 +251,15 @@
       const cut = this.o.rankMinId;
       lin = lin.map((v, i) => (bestId >= cut[i] ? v : ""));
       for (let i = 0; i < lin.length; i++) if (!lin[i]) { for (let k = i; k < lin.length; k++) lin[k] = ""; break; }
-      return { classified: !!lin[0], lineage: lin, identity: bestId, memLen: bestLen, refs: best.map((r) => this.db.meta.acc[r]), refIdx: best, mode: "greedy" };
+      // genus-ambiguous read (identity good enough for a genus, but the tied references span several
+      // genera): list those genera (lineage down to genus) for abundance re-estimation, as Bracken does
+      let genera = null;
+      if (lin[0] && !lin[5] && bestId >= cut[5]) {
+        const seen = new Map();
+        for (const r of best) { const l = this.db.lineage(r); if (l[5] && !seen.has(l[5]) && seen.size < 24) seen.set(l[5], l.slice(0, 6)); }
+        if (seen.size > 1) genera = [...seen.values()];
+      }
+      return { classified: !!lin[0], lineage: lin, identity: bestId, memLen: bestLen, refs: best.map((r) => this.db.meta.acc[r]), refIdx: best, mode: "greedy", genera };
     }
 
     lca(refs) {

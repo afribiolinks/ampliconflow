@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### Changed (app 0.9.2) — shotgun mode validated on real data; genus re-estimation
+- **Validated on a real mock community** (ZymoBIOMICS D6300, SRR12324251, NovaSeq, 58.8 million reads) against read
+  mapping to the reference genomes, Kraken 2 + Bracken and AMRFinderPlus: see `demo/validation/SHOTGUN_VALIDATION.md`.
+  Resistance genes: 27 of 27 true genes found, 97.8% of resistance-gene reads on true genes.
+- **Genus re-estimation for shotgun 16S reads**: reads whose tied references span several genera (common for 150-base
+  reads, and more common in Enterobacteriaceae and *Pseudomonas* than in Gram-positive genera) are shared out among
+  those genera in proportion to the uniquely named reads (expectation-maximisation, as in Bracken), among genera with
+  at least 0.5% of the uniquely named reads. *Escherichia* and *Shigella* (identical 16S genes) are reported together.
+  Genus Bray–Curtis distance to the truth: 0.41 → 0.12 (Kraken 2 + Bracken 0.085); reads named to genus 42% → 81%.
+  The report says how many reads were placed this way, and the methods text describes it.
+- The **"preview" label is removed** from the shotgun mode and the AmpliconFlow Shotgun app (app, report, website,
+  README); the report and user guide now state the validation result and its limits instead.
+- The offline kits load their own copy of JSZip instead of requesting it from a CDN (no network request at all).
+
 ### Changed (app 0.9.0) — no limit on read number or read length
 - The shotgun mode and the separate AmpliconFlow Shotgun app are labelled **preview** (app, report, website, README):
   tested on simulated reads only; validation on real data against Kraken 2 + Bracken and AMRFinderPlus is to follow.

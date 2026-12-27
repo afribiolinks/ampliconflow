@@ -1,0 +1,31 @@
+// usage: node drive.js <appdir-url> <outdir> <db: ncbi|wide> <r1> <r2>
+const { chromium } = require('playwright');
+const fs = require('fs');
+(async () => {
+  const [url, out, db, ...files] = process.argv.slice(2);
+  const b = await chromium.launch({ args: ['--no-proxy-server', '--js-flags=--max-old-space-size=8192'] });
+  const ctx = await b.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
+  const p = await ctx.newPage();
+  const logs = []; p.on('pageerror', e => logs.push('ERR ' + e.message)); p.on('console', m => { if (m.type() === 'error') logs.push('console ' + m.text()); });
+  await p.goto(url); await p.waitForTimeout(2000);
+  await p.check('#pf-illumina');
+  await p.setInputFiles('#file-input', files);
+  await p.waitForTimeout(3000);
+  if (await p.isChecked('#opt-preview')) await p.uncheck('#opt-preview');
+  await p.check(db === 'wide' ? '#ref-wide' : '#ref-ncbi');
+  const t0 = Date.now();
+  await p.click('#btn-run');
+  await p.waitForSelector('#report:not([hidden]) h2', { timeout: 6 * 3600 * 1000 });
+  const secs = (Date.now() - t0) / 1000;
+  await p.waitForTimeout(3000);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('text=Download all figures and tables (.zip)')]);
+  await dl.saveAs(out + '/results.zip');
+  const [dl2] = await Promise.all([p.waitForEvent('download'), p.click('text=Download per-read hits (.csv)')]);
+  await dl2.saveAs(out + '/shotgun_hits.csv');
+  const txt = await p.innerText('#report');
+  fs.writeFileSync(out + '/report.txt', txt);
+  await p.screenshot({ path: out + '/report.png', fullPage: true });
+  fs.writeFileSync(out + '/run.json', JSON.stringify({ secs, logs }, null, 1));
+  console.log('done in', secs, 's; errors', logs.length);
+  await b.close();
+})().catch(e => { console.error(e); process.exit(1); });

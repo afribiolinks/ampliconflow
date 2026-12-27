@@ -38,7 +38,7 @@ Start (from this folder)
   app.py uses only Python's standard library.
 
 Or install it as a command (works from any folder)
-  python -m pip install ampliconflow_local-0.9.0-py3-none-any.whl
+  python -m pip install ampliconflow_local-0.9.2-py3-none-any.whl
   ampliconflow
 
 Use
