@@ -73,7 +73,7 @@
         <tbody>
           <tr><td><b>16S</b></td><td>Bacterial and archaeal amplicons (e.g. V3–V4, V4, full-length)</td><td>Taxonomy against NCBI RefSeq or GTDB, diversity, statistics</td></tr>
           <tr><td><b>ITS</b></td><td>Fungal amplicons (ITS1, ITS2, full ITS)</td><td>Taxonomy against UNITE or NCBI RefSeq ITS</td></tr>
-          <tr><td><b>Shotgun</b> <span class="tag" style="white-space:nowrap">preview</span></td><td>Whole-genome sequencing of a community</td><td>Profile from 16S rRNA reads, antibiotic resistance genes per 16S copy. Preview: tested on simulated reads, not yet validated on real data, so check important results with Kraken 2 and AMRFinderPlus</td></tr>
+          <tr><td><b>Shotgun</b></td><td>Whole-genome sequencing of a community</td><td>Profile from 16S rRNA reads, antibiotic resistance genes per 16S copy. Validated on a real mock community against Kraken 2 + Bracken and AMRFinderPlus</td></tr>
         </tbody>
       </table>
     </div>
@@ -125,9 +125,9 @@
       <li><b>Save report (.html):</b> one file with every chart and table, to share with colleagues or keep with your data.</li>
     </ul>
 
-    <h2 id="shotgun">Shotgun metagenomes <span class="tag">preview</span></h2>
+    <h2 id="shotgun">Shotgun metagenomes</h2>
     <p>Every read is screened against the 16S rRNA genes (taxonomic profile) and the NCBI AMRFinderPlus catalogue of acquired antibiotic resistance genes. Resistance genes are reported per 16S copy, so samples can be compared even when their sequencing depth differs. Long reads (PacBio HiFi, Nanopore) are screened in overlapping windows, so several genes on one read are each found.</p>
-    <p class="note warn"><b>Preview.</b> The shotgun mode has been tested on simulated reads but not yet validated against standard tools on real data. Check important results with Kraken 2 and AMRFinderPlus.</p>
+    <p class="note"><b>Validated on real data.</b> On a ZymoBIOMICS mock community (58.8 million NovaSeq reads) the app found all 27 resistance genes of the eight bacteria, and its genus profile was close to Kraken 2 + Bracken (Bray–Curtis distance to the truth 0.12, Kraken 2 + Bracken 0.085). Genera whose short 16S fragments are identical, such as <i>Escherichia</i> and <i>Salmonella</i>, are approximate; for precise genus or species shares use Kraken 2 + Bracken in the pipeline. <a href="https://github.com/afribiolinks/ampliconflow/blob/main/demo/validation/SHOTGUN_VALIDATION.md">Validation report</a>.</p>
 
     <h2 id="limits">Large files</h2>
     <ul>

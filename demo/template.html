@@ -212,7 +212,7 @@ td .pill { margin-left: 6px; }
         <div class="choices" id="marker-choices">
           <label class="choice"><input type="radio" name="marker" id="mk-16s" value="16s" checked><b>16S amplicon</b><span>Bacteria and archaea (16S rRNA gene)</span></label>
           <label class="choice"><input type="radio" name="marker" id="mk-its" value="its"><b>ITS amplicon</b><span>Fungi (ITS region)</span></label>
-          <label class="choice"><input type="radio" name="marker" id="mk-shotgun" value="shotgun"><b>Shotgun metagenome <span class="pill ctl">preview</span></b><span>All DNA: taxonomic profile from rRNA reads, and antibiotic resistance genes</span></label>
+          <label class="choice"><input type="radio" name="marker" id="mk-shotgun" value="shotgun"><b>Shotgun metagenome</b><span>All DNA: taxonomic profile from rRNA reads, and antibiotic resistance genes</span></label>
         </div>
       </fieldset>
       <fieldset>
@@ -279,7 +279,7 @@ td .pill { margin-left: 6px; }
 
     <section class="card" aria-labelledby="h-s4">
       <div class="card-head"><span class="stepnum">4</span><h2 id="h-s4">How to analyse</h2></div>
-      <p class="hint" id="shotgun-note" hidden><b>Preview: the shotgun mode has been tested on simulated reads but not yet validated against standard tools (Kraken 2, AMRFinderPlus) on real data. Check important results with those tools.</b> Every read is screened against the 16S rRNA genes (taxonomic profile) and
+      <p class="hint" id="shotgun-note" hidden><b>Validated on a real mock community (ZymoBIOMICS, 58.8 million NovaSeq reads): all 27 resistance genes found; genus profile close to Kraken 2 + Bracken. Genera whose short 16S fragments are identical (e.g. Escherichia and Salmonella) are approximate.</b> Every read is screened against the 16S rRNA genes (taxonomic profile) and
         the NCBI AMRFinderPlus resistance genes. Files of several gigabytes are fine: they are read in a stream, never loaded whole.</p>
       <fieldset id="method-fieldset">
         <legend class="vh">Method</legend>
@@ -2963,7 +2963,6 @@ td .pill { margin-left: 6px; }
     const rep = $("report"); rep.hidden = false;
     FIGS = []; TABLES = [];
     reportHeader(R, R.example ? "Shotgun metagenome — " + PF_LABEL[R.example] + " example data" : "Shotgun metagenome");
-    rep.append(el("p", { class: "warn", text: "Preview: the shotgun mode has been tested on simulated reads but not yet validated against standard tools (Kraken 2, AMRFinderPlus) on real data. Check important results with those tools." }));
     R.perSample = R.perSampleAll.map((ps) => ({ stats: ps.stats, reads: ps.reads.filter((r) => !(R.removeOrganelles && isOrganelle(r))) }));
     const screened = R.shot.reduce((a, s) => a + s.screened, 0), n16 = R.shot.reduce((a, s) => a + s.rrna16S, 0), nArg = R.shot.reduce((a, s) => a + s.amrReads, 0);
     const all = R.perSample.flatMap((p) => p.reads), gen = all.filter((r) => r.lin && r.lin[5]).length, genera = new Set(all.filter((r) => r.lin && r.lin[5]).map((r) => r.lin[5]));
@@ -3584,8 +3583,8 @@ td .pill { margin-left: 6px; }
     $("mk-shotgun").checked = true;
     $("marker-choices").closest("fieldset").hidden = true;
     document.querySelector(".top h1").textContent = "AmpliconFlow Shotgun";
-    document.querySelector(".top .badge").textContent = "by Afribiolink Scientific · shotgun metagenomes in your browser · preview";
-    document.querySelector("p.intro").textContent = "Profile shotgun metagenomes without installing anything: which bacteria and archaea are present (from the reads of 16S rRNA genes, against NCBI RefSeq or GTDB) and which acquired antibiotic resistance genes they carry (NCBI AMRFinderPlus), with abundance per 16S copy. Illumina, PacBio HiFi and Nanopore; files of several gigabytes are streamed. Your files are read on your own computer and are never uploaded. Preview: the shotgun mode has been tested on simulated reads but not yet validated against standard tools (Kraken 2, AMRFinderPlus) on real data. Check important results with those tools.";
+    document.querySelector(".top .badge").textContent = "by Afribiolink Scientific · shotgun metagenomes in your browser";
+    document.querySelector("p.intro").textContent = "Profile shotgun metagenomes without installing anything: which bacteria and archaea are present (from the reads of 16S rRNA genes, against NCBI RefSeq or GTDB) and which acquired antibiotic resistance genes they carry (NCBI AMRFinderPlus), with abundance per 16S copy. Illumina, PacBio HiFi and Nanopore; files of several gigabytes are streamed. Your files are read on your own computer and are never uploaded. Validated on a real mock community (ZymoBIOMICS, 58.8 million NovaSeq reads): all 27 resistance genes found; genus profile close to Kraken 2 + Bracken. Genera whose short 16S fragments are identical (e.g. Escherichia and Salmonella) are approximate.";
     $("h-s1").textContent = "Which platform?";
     document.title = "AmpliconFlow Shotgun";
     $("btn-kit-full").textContent = "Download the offline app (.zip, about 72 MB, with GTDB and examples)";

@@ -37,9 +37,9 @@ single self-contained HTML report.
 
 `demo/` holds a single-page app that does the analysis **in the web browser**: files are read on the
 user's own computer and never uploaded. It handles 16S and ITS amplicons (Illumina, PacBio HiFi,
-Nanopore; FASTQ, FASTA or PacBio BAM) and **shotgun metagenomes** (*preview*: taxonomic profile from 16S rRNA reads
-plus antibiotic resistance genes from the NCBI AMRFinderPlus catalogue; tested on simulated reads, validation
-on real data in progress), with read QC, diversity,
+Nanopore; FASTQ, FASTA or PacBio BAM) and **shotgun metagenomes** (taxonomic profile from 16S rRNA reads
+plus antibiotic resistance genes from the NCBI AMRFinderPlus catalogue; validated on a real ZymoBIOMICS mock
+community against Kraken 2 + Bracken and AMRFinderPlus, see `demo/validation/SHOTGUN_VALIDATION.md`), with read QC, diversity,
 PERMANOVA, differential abundance, PNG figures, a shareable HTML report and a methods paragraph.
 
 * **Offline:** `ampliconflow-local.zip` — unzip, double-click `start_windows.bat` or run `python app.py`
