@@ -379,7 +379,8 @@ td .pill { margin-left: 6px; }
       <div class="run-bar"><button type="button" class="btn primary big" id="btn-run">Run the analysis</button></div>
     </section>
 
-    <section class="card" aria-labelledby="h-kit">
+    <!-- Offline download hidden for now (the code below and in build_local.py is kept). Remove "hidden" to show it again. -->
+    <section class="card" aria-labelledby="h-kit" hidden>
       <div class="card-head"><h2 id="h-kit">Use it on your own computer, without internet</h2></div>
       <p class="muted small">Download this app as a folder for Windows, Mac or Linux. Unzip it, then double-click <b>start_windows.bat</b>
         (or run <code>python app.py</code>). Needs Python 3.8 or newer; nothing else to install.</p>
@@ -722,7 +723,7 @@ td .pill { margin-left: 6px; }
       }
       await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
     }
-    throw new Error("could not reach ENA (" + ((last && last.message) || last) + "). Check the internet connection; if this page's host blocks outside connections, use the offline app (python app.py) or the GitHub Pages site.");
+    throw new Error("could not reach ENA (" + ((last && last.message) || last) + "). Check the internet connection; if this page's host blocks outside connections, use the GitHub Pages site.");
   }
   // a download that resumes where it stopped (HTTP Range) when the connection drops, up to 8 times
   async function enaBody(url) {

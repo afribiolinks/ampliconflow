@@ -29,7 +29,7 @@
   <nav class="toc" aria-label="On this page">
     <b>User guide</b>
     <a href="#start">Quick start</a>
-    <a href="#install">Install offline</a>
+    <!-- <a href="#install">Install offline</a> -->
     <a href="#data">Your data</a>
     <a href="#steps">Running an analysis</a>
     <a href="#methods">Choosing a method</a>
@@ -51,6 +51,7 @@
     </ol>
     <p class="note tip"><b>Private by design.</b> Nothing leaves your computer, so the app is suitable for unpublished and clinical data.</p>
 
+    <!-- Offline install hidden for now (kept for later):
     <h2 id="install">Install offline</h2>
     <p>The offline version works without internet: useful for slow connections, field work and teaching rooms.</p>
     <ol>
@@ -139,11 +140,13 @@
     <h2 id="pipeline">Nextflow pipeline</h2>
     <p>For large projects on servers or HPC, the same repository contains a Nextflow pipeline (DADA2, SILVA / GTDB / UNITE, decontam, ANCOM-BC2, Kraken 2 + Bracken) that runs with Docker, Singularity or Conda. See the <a href="https://github.com/afribiolinks/ampliconflow#readme">pipeline documentation</a>.</p>
 
+    -->
+
     <h2 id="help">Problems and help</h2>
-    <details><summary>The app is slow to start</summary><p>On the first visit the app downloads its reference database. This happens once; afterwards it starts quickly. The offline version has the databases included.</p></details>
+    <details><summary>The app is slow to start</summary><p>On the first visit the app downloads its reference database. This happens once; afterwards it starts quickly.</p></details>
     <details><summary>No reads passed filtering</summary><p>Usually the primers are wrong for your data, or the truncation lengths are too long for your reads. Check the primer pair, or set the primers to automatic.</p></details>
     <details><summary>Samples are not paired correctly</summary><p>Make sure read 1 and read 2 file names differ only by <code>_R1</code>/<code>_R2</code> (or <code>_1</code>/<code>_2</code>).</p></details>
-    <details><summary>The offline app does not open</summary><p>Check that Python 3.8 or newer is installed. On Windows, reinstall Python with “Add Python to PATH” ticked, then double-click <code>start_windows.bat</code> again.</p></details>
+    <!-- offline app hidden for now: <details><summary>The offline app does not open</summary><p>Check that Python 3.8 or newer is installed. On Windows, reinstall Python with “Add Python to PATH” ticked, then double-click <code>start_windows.bat</code> again.</p></details> -->
     <p>Still stuck? <a href="https://github.com/afribiolinks/ampliconflow/issues">Report a problem on GitHub</a> or write to <a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a>.</p>
   </article>
 </main>
