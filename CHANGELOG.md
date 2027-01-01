@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed — offline download hidden
+- The "Use it on your own computer, without internet" download is hidden in the app and the shotgun app, and the
+  offline download links and install instructions are hidden on the website and in the user guide. The code
+  (`demo/local/`, `build_local.py`, the in-browser kit builder) is kept; remove the `hidden` attribute on the
+  `h-kit` section and the HTML comments in `website/` to show it again.
+
 ### Changed (app 0.9.2) — shotgun mode validated on real data; genus re-estimation
 - **Validated on a real mock community** (ZymoBIOMICS D6300, SRR12324251, NovaSeq, 58.8 million reads) against read
   mapping to the reference genomes, Kraken 2 + Bracken and AMRFinderPlus: see `demo/validation/SHOTGUN_VALIDATION.md`.
